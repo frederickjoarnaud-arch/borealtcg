@@ -14,7 +14,7 @@
 - [ ] Comptes clients (courriel ou Google)
 - [ ] Panier → paiement Stripe Checkout → commande enregistrée
 - [ ] Courriels de confirmation et d'expédition
-- [ ] Section admin : ajouter, retirer, modifier les cartes; voir les commandes
+- [ ] Section admin : ajouter, modifier les cartes, « Mettre à 0 » au lieu d'effacer (avec « Remettre » l'ancien stock); voir les commandes
 - [ ] Prix mis à jour chaque nuit (TCGplayer via Scryfall)
 
 ## Phase 3 — Lancement public

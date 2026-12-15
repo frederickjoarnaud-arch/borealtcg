@@ -40,6 +40,7 @@ create table if not exists public.listings (
   condition text not null default 'NM' check (condition in ('NM','LP','MP','HP','DMG')),
   language text not null default 'EN',
   quantity int not null default 1 check (quantity >= 0),
+  previous_quantity int,                 -- stock avant la mise à 0, pour « Remettre »
   price_manual numeric(10,2) check (price_manual is null or price_manual > 0),
   manabox_value numeric(10,2),
   box_label text,                        -- boîte d'origine, pour retrouver la carte
@@ -101,7 +102,9 @@ create policy "stock: vendeur ajoute"     on public.listings for insert with che
   seller_id = auth.uid() and exists (select 1 from public.profiles where id = auth.uid() and role in ('seller','admin')));
 create policy "stock: vendeur modifie"    on public.listings for update using (seller_id = auth.uid() or public.is_admin())
   with check (seller_id = auth.uid() or public.is_admin());
-create policy "stock: vendeur retire"     on public.listings for delete using (seller_id = auth.uid() or public.is_admin());
+-- Pas d'effacement par les vendeurs : retirer une carte = mettre quantity à 0 (on peut ainsi la remettre facilement).
+-- Seul l'admin peut effacer une ligne pour de bon.
+create policy "stock: admin efface"       on public.listings for delete using (public.is_admin());
 
 -- Commandes : l'acheteur voit les siennes, le vendeur voit ses lignes, l'admin voit tout.
 -- La création et le changement de statut passent par le serveur (clé de service + webhook Stripe), pas par le navigateur.
