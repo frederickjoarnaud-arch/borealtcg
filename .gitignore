@@ -1,0 +1,15 @@
+# Secrets : ne jamais publier
+.env
+.env.*
+!.env.example
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Node
+__pycache__/
+node_modules/
+.vercel/

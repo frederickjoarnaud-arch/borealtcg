@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mana Boréal — Import ManaBox</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1f;--bg2:#0d1630;--card:#111c3a;--line:#22335e;--text:#e8f1ff;--muted:#93a6cf;--a1:#7ef0c4;--a2:#7ec8ff;--a3:#c9b3ff;--warn:#ffd36b;--bad:#ff7a6b;--ok:#36d48a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--text);background:radial-gradient(900px 400px at 50% -10%,#1b3a6b55,transparent),var(--bg);min-height:100vh}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:2px solid;border-image:linear-gradient(90deg,#36d48a,#3fd0ff,#a77bff) 1}
+header h1{font-family:'Cormorant SC',serif;font-size:26px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;color:transparent}
+header span{color:var(--muted);font-size:14px}
+main{max-width:1240px;margin:auto;padding:22px 28px 60px;display:grid;gap:22px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step b{display:block;color:var(--a1);font-size:13px}
+.step p{font-size:14px;color:var(--muted)}
+.step.on{border-color:var(--a2)}
+.drop{border:2px dashed var(--line);border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;background:var(--bg2)}
+.drop:hover,.drop.hover{border-color:var(--a1)}
+.drop strong{font-size:18px;display:block}
+.drop small{color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center}
+.opts label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.opts input[type=number]{width:80px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
+.file button{background:none;border:0;color:var(--muted);cursor:pointer}
+.bar{height:8px;border-radius:9px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi.warn b{color:var(--warn)}.kpi.ok b{color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;font-size:14px}
+.chip.on{border-color:var(--a1);background:#7ef0c41a}
+.tools input[type=search]{flex:1;min-width:180px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:16px}
+.go{background:linear-gradient(90deg,var(--a1),var(--a2));color:#0a1330;border:0;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer;min-height:46px}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:none;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 16px;cursor:pointer;min-height:46px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--bg2);color:var(--muted);font-weight:500;text-align:left;padding:10px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid #ffffff10;vertical-align:middle}
+td.n{text-align:right;white-space:nowrap}
+td img{width:44px;border-radius:4px;display:block}
+.nm{font-weight:600}.sub{color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.t-new{background:#36d48a33;color:var(--ok)}.t-chg{background:#7ec8ff33;color:var(--a2)}.t-same{background:#ffffff14;color:var(--muted)}.t-err{background:#ff7a6b33;color:var(--bad)}.t-foil{background:linear-gradient(90deg,#ff5ad1,#5ad8ff);color:#120022}.t-big{background:#ffd36b33;color:var(--warn)}
+td input{width:90px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);text-align:right}
+.note{color:var(--muted);font-size:13px}
+.done{background:linear-gradient(135deg,#0f2a3a,#13234a);border:1px solid var(--a2);border-radius:16px;padding:18px 20px;display:none}
+.done.show{display:block}
+.done ol{margin:8px 0 0 20px}
+.hide{display:none!important}
+@media(max-width:800px){.steps,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}header{padding:14px 16px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><h1>Mana Boréal</h1><span>Outil d'import ManaBox → site</span></header>
+<main>
+  <div class="steps">
+    <div class="step on" id="s1"><b>1. Scanne</b><p>Dans ManaBox, scanne ta boîte puis exporte-la en CSV.</p></div>
+    <div class="step" id="s2"><b>2. Dépose</b><p>Glisse un ou plusieurs CSV ici. Les doublons sont fusionnés.</p></div>
+    <div class="step" id="s3"><b>3. Vérifie</b><p>Contrôle les erreurs, les nouveautés et fixe tes prix manuels.</p></div>
+    <div class="step" id="s4"><b>4. Publie</b><p>Télécharge le fichier final et envoie-le à Claude.</p></div>
+  </div>
+
+  <div class="drop" id="drop"><strong>Glisse tes exports CSV ManaBox ici</strong><small>ou clique pour les choisir · plusieurs fichiers acceptés (une boîte par fichier)</small><input type="file" id="file" accept=".csv" multiple hidden></div>
+  <div class="files" id="files"></div>
+
+  <div class="opts">
+    <label><input type="radio" name="mode" value="add" checked> Ajouter à l'inventaire actuel du site (<span id="curCount"></span> cartes)</label>
+    <label><input type="radio" name="mode" value="replace"> Remplacer tout l'inventaire du site</label>
+    <label>Taux USD → CAD <input type="number" id="rate" step="0.01" value="1.38"></label>
+    <label>Alerte « grosse carte » dès <input type="number" id="big" step="5" value="50"> $</label>
+  </div>
+
+  <div><button class="go" id="analyze" disabled>Analyser les fichiers</button> <span class="note" id="status"></span></div>
+  <div class="bar hide" id="bar"><i id="barI"></i></div>
+
+  <section id="results" class="hide" style="display:grid;gap:16px">
+    <div class="kpis" id="kpis"></div>
+    <p class="note hide" id="dup" style="color:var(--warn)">⚠️ La plupart de ces cartes sont déjà sur le site avec la même quantité. Si tu réimportes une boîte déjà publiée, choisis « Remplacer » ou retire ce fichier, sinon le stock sera doublé.</p>
+    <div class="tools">
+      <button class="chip on" data-f="all">Toutes</button>
+      <button class="chip" data-f="new">Nouvelles</button>
+      <button class="chip" data-f="chg">Quantité changée</button>
+      <button class="chip" data-f="big">Grosses cartes</button>
+      <button class="chip" data-f="err">Erreurs</button>
+      <input type="search" id="q" placeholder="Chercher un nom…" aria-label="Chercher un nom">
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Carte</th><th>Boîte</th><th>État</th><th class="n">Qté</th><th class="n">ManaBox</th><th class="n">TCGplayer (CAD)</th><th class="n">Prix site</th><th class="n">Prix manuel</th><th>Statut</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note">Prix site = la plus haute valeur entre ManaBox et TCGplayer (plancher TCGplayer), arrondie à x,24 / x,49 / x,74 / x,99. Un prix manuel remplace ce calcul pour la carte.</p>
+    <div class="tools"><button class="go" id="export">Télécharger le fichier pour le site</button><button class="ghost" id="copy">Copier le résumé</button></div>
+    <div class="done" id="done"><b>Fichier prêt : <span id="fname"></span></b>
+      <ol><li>Ouvre ta conversation Mana Boréal avec Claude.</li><li>Joins ce fichier et écris « mets le site à jour ».</li><li>Claude récupère les images et republie le site au même lien.</li></ol></div>
+  </section>
+</main>
+
+<script>
+{
+/* Inventaire actuellement publié sur le site (pour repérer les nouveautés) */
+const CURRENT = [{"sid":"c15dfe35-c570-4aaf-b82d-270c15464fe2","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"cff8b0c5-5457-432a-8c27-f193c9922aec","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"7c4d35fe-1ec9-4691-b5cb-cc82998ee457","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"405df7c7-0e37-499e-9826-6bf9f5db7a40","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"2ffa2589-006a-4f60-a7e9-3a1e00d8fa91","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"5b245a5b-5a99-4d22-99ef-3f5bf49c3262","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"12e1fecc-c9e4-401f-ac24-11822276c911","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"77e9ef36-bc1b-4919-9bb5-8fd6b2d431cc","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"18a6ea89-417c-4ee0-a410-8a0067b92967","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"164b07e6-48ba-4789-bd8f-7cada1fec8a9","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"7bc56147-9920-401d-8e4e-93d497e8b67a","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"972f3582-ad7c-4fe9-af29-90fa695a623f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"27554761-8d6e-4de4-8ce3-f31b2c03708c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"e4beb84e-9eb9-48a2-932a-91fbbf218b5b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"446ccc7a-fc2d-4e81-b782-31137119db00","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"ccce91e9-58f4-4358-a696-5c439ea19fc9","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"18724f37-d50b-4b00-bd47-c5bc6e62697a","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1b4e70c6-8f74-4b0b-9ad7-33fce05c401b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"83d0b761-d694-4232-9f40-5bd8c82a05f1","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"b6c0d5df-1195-49c1-9b8f-befed9faa401","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"f4907e7b-d6d5-4e9b-968f-bce34ae4a577","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"ee6e5a35-fe21-4dee-b0ef-a8f2841511ad","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"776f490a-2f75-4c18-8164-56bd65bb09c6","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"a07dd78e-8348-41ad-b6dd-f8a709e051fe","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"d4372203-b930-4e6e-a351-e5b4581eb72b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"44a1104b-ceec-4d5e-9945-946fe2bff7cc","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"b1f40c4c-a955-4d9c-8225-251fa4159124","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"0a7cb0f8-2946-4b00-a192-0b31c8e1ec5c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c6c7f310-df4d-45ba-bee9-c508c4e734b9","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"5a42fc7d-52ac-4e95-9e04-8f8fa7f687c8","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"4120fcfc-3547-4774-a15d-b9cccac04e76","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"f5360880-2849-45d6-b1aa-08c7e01083af","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"39d48ddd-4529-4284-9da3-5272ad362b9b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1bb90ab9-43b9-4991-806a-0afc4d8caf5f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"9a8399fc-4cba-44c5-888e-2cfc0f6739f6","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1c77925b-0944-4b2b-b389-42bf17907b34","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1d06f729-990b-4c2c-ad2a-c17449117f75","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c2152030-6007-493f-a616-545723a00249","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"6e0958a1-1bac-48be-888d-f7573f409a9b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"afbec7e7-f5b9-407e-bf96-2e088710e791","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"e9e4ff9c-6244-43e1-b569-32a270c4e014","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"48104961-2090-435a-8d0e-6115e051b05c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"64401acc-d080-4763-b67a-95164c11c69e","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"49084bff-baef-4b73-ae5b-325bd6a81958","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"96f0daf2-36c5-4b3e-ab81-7317682a406b","foil":true,"cond":"NM","lang":"EN","qty":1},{"sid":"306937c6-0eb3-43d3-bd71-40ef7cefa9e6","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"6e99fa55-2594-434b-9396-95b8f661bd0d","foil":true,"cond":"NM","lang":"EN","qty":1},{"sid":"c23c801e-b429-45d3-896e-289ec0497db0","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"0ff7858d-f18d-4e5a-9467-ebef3ef53ac1","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1dd61cf6-2fb5-4cff-ab00-7677ac85774c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"11ee15d5-1c93-4c30-911f-32e2aabf020e","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"4967955e-66ce-4df5-a9fa-305c3f8e2e25","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"3f2ddb63-e4d0-418e-9ec7-70add0ed06a8","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c77ebe57-ea56-4300-b293-6260c4c01a43","foil":true,"cond":"NM","lang":"EN","qty":1},{"sid":"04e02176-16ee-4676-8b33-cedebdb18cbc","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1603aab8-731c-407a-bb44-625c36ace43e","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"0f9a3f71-d03c-4f32-bd9d-95a1d91c2ff5","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"fc779971-24e2-46a8-86be-16f0b244a3d2","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"8b59b12c-fde5-4f19-a357-e09f06f490cc","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"abf254c0-7c3c-4b68-8b3e-4ae444baa886","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"2203b2cd-48e5-471a-85fe-dc81012e5d61","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"8ef269a0-1cb9-4901-81e6-43db3ae3756c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"9ad98263-9fe6-4766-a9fb-4776e570c250","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"ed4f107a-ce90-464c-8be0-eb6c1db0f80f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"7e29a758-d930-4a99-b524-fc72bd125485","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c6392d30-07c4-4c63-acb4-ad12d08c080b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"6133355c-3dcf-466a-b771-fe6c44d4fa4d","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c4932113-904f-427a-9566-509cc008f3ef","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"b28b9bee-d726-407b-9e5b-2231384df81e","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"9602f893-38ad-4a24-be2a-c11c9b6aaf7f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"e89794ab-6070-4916-936f-2b42fe41d31b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"4786e79c-1e64-41bd-87f6-9a33110afa71","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"95318d85-4a08-47ac-a43d-ea83c0bea81c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"d0e53c71-6a58-4ea1-a550-f3cbd749eafd","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"ea7f26a9-b203-4ee7-88f1-3d9c77a25bcb","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"8c0f9306-2058-476d-a711-bd37a6e15e42","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"9c776984-99ea-4181-ac95-78c41ba9d54f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"77bc419d-ff69-4e7c-afe6-faca383a5ed7","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"711135d0-7769-4154-873a-e2505f8795f0","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"b2ae92d9-7047-424e-a482-2311888a8c56","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c14f8bce-d5b3-4d01-8346-8a4923ec03d9","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"35b613ad-86f0-431b-af93-147d21041fde","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"ecdac50f-c639-43fc-a03e-d488fac96ae2","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"6c5c9437-3d99-4a7c-8255-9acdcb1acc40","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"8d5cf3a1-2228-4143-b07d-de082380b5e7","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"082f4abc-c09f-42cf-977f-060875dfd411","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"a3eb92fe-bc59-4472-9028-f368bd015609","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"14eadf46-90c2-4376-8183-6a922a60174d","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"98e7fb9e-44c2-4fa6-8d81-895f909ea9b7","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"5546c044-5826-48c3-9d28-866f3c3c5f2c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"0093bdcf-6626-40ab-9b87-8ab9e4a306a4","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"64a5d494-efa1-446b-bebe-2ad36e154376","foil":false,"cond":"NM","lang":"FR","qty":1},{"sid":"3d994115-378d-4685-a5dc-e448831da434","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"e72a798b-8dab-41f4-9c2d-1d461e1b46c5","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"b851ab76-e40e-4232-b120-0bc1905ef0b4","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"8e724c6d-3922-406f-b9e6-e478e1039416","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"1b6abe5b-9bd3-43a0-b1bb-e6ebb64b443c","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"b0d56d62-498c-4dcd-9345-14f6c02e0e7f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"79d1889c-4b3d-47d4-847e-4343cdaf9750","foil":true,"cond":"NM","lang":"EN","qty":1},{"sid":"0ecd8b38-9ee5-41a5-9b93-21c33fc1a6ff","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"0901fadc-48d7-4b1d-a1d9-c1d363733e16","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"c77deaac-7e13-45b4-921d-8116bddf3bb6","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"abb424b6-741e-40ef-937f-e01536cf7479","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"cf224968-b676-40dd-83c1-a9ee2ceba574","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"77dcd29e-d0d5-474f-a05b-768ccf6b6293","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"905f0dd4-0197-45f8-8e7f-396d6dcef600","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"082a8ffc-a052-498f-b457-8d70ea18a943","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"960b84b6-febf-4926-9c7b-05efa0e0e11f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"25eb3f16-d2af-4d06-aae4-474a3005e42f","foil":true,"cond":"NM","lang":"EN","qty":1},{"sid":"79d70eaa-33fe-4fcc-947f-f6c44c97b14f","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"0957c90f-e10d-40f8-a4be-9e9ef623dd43","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"5b11ec26-9e07-45e1-bcaa-5d44d1231586","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"36bcd476-a236-4434-b191-5c8b6fa7be7b","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"24955f5f-093c-4d33-b0c1-911cd36032ce","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"f7112729-908e-430d-8e0e-eb71a9043309","foil":true,"cond":"NM","lang":"EN","qty":1},{"sid":"f76bc2da-8f4b-4153-8a7b-c601b19affaf","foil":false,"cond":"NM","lang":"EN","qty":1},{"sid":"2a7f80b8-e634-4770-b6d1-bdc05e4cbb69","foil":false,"cond":"NM","lang":"EN","qty":2},{"sid":"156a1ca1-e4b1-4e0c-a786-fd80fe189896","foil":false,"cond":"NM","lang":"EN","qty":2},{"sid":"1969b151-3192-4d35-80ca-c4e180601ec8","foil":false,"cond":"NM","lang":"EN","qty":2},{"sid":"ad282dc0-6310-47ab-99cd-90f34168bd27","foil":false,"cond":"NM","lang":"EN","qty":2},{"sid":"3b94aed3-a5c0-4573-a6d5-29a04ac522b2","foil":false,"cond":"NM","lang":"EN","qty":2},{"sid":"37def363-c431-43b4-8c5f-933941507681","foil":false,"cond":"NM","lang":"EN","qty":2},{"sid":"02e8e540-8aa3-4e6a-9a11-c3949cab5f0f","foil":false,"cond":"NM","lang":"EN","qty":2}];
+
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const COND={near_mint:"NM",lightly_played:"LP",moderately_played:"MP",heavily_played:"HP",damaged:"DMG",excellent:"EX",good:"GD",played:"PL",poor:"PR"};
+const CONDBACK={NM:"near_mint",LP:"lightly_played",MP:"moderately_played",HP:"heavily_played",DMG:"damaged"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>n==null||isNaN(n)?"—":n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
+const keyOf=r=>`${r.sid}|${r.foil?1:0}|${r.cond}|${r.lang}`;
+const round25=n=>Math.ceil(n*4)/4-0.01;
+
+let files=[], lines=[], filt="all";
+const curMap=new Map(CURRENT.map(r=>[keyOf(r),r.qty]));
+$("#curCount").textContent=CURRENT.reduce((a,r)=>a+r.qty,0);
+
+/* ---------- Lecture des CSV ManaBox (noms avec virgule non protégés : on se repère sur le Scryfall ID) ---------- */
+function parse(text, box){
+  const out=[], errs=[];
+  text.split(/\r?\n/).slice(1).forEach((l,i)=>{
+    if(!l.trim()) return;
+    const f=l.split(","), u=f.findIndex(x=>UUID.test(x.trim()));
+    if(u<8){ errs.push({box,line:i+2,raw:l.slice(0,80)}); return; }
+    const pp=parseFloat(f[u+1]), cur=(f[u+8]||"CAD").trim().toUpperCase();
+    out.push({box, name:f.slice(0,u-7).join(",").replace(/^"|"$/g,""), set:f[u-7], num:f[u-5], sid:f[u].trim().toLowerCase(),
+      qty:parseInt(f[u-2])||1, foil:/^(foil|etched)$/i.test(f[u-4].trim()), cond:COND[(f[u+5]||"near_mint").trim().toLowerCase()]||"NM",
+      lang:(f[u+6]||"en").trim().toUpperCase(), mbRaw:pp>0?pp:null, mbCur:cur, raw:f, u});
+  });
+  return {out,errs};
+}
+
+/* ---------- Fichiers ---------- */
+function addFiles(list){
+  for(const f of list) if(/\.csv$/i.test(f.name) && !files.some(x=>x.name===f.name)) files.push(f);
+  $("#files").innerHTML=files.map((f,i)=>`<span class="file">${esc(f.name)} <button data-rm="${i}" aria-label="Retirer">✕</button></span>`).join("");
+  $("#files").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{files.splice(+b.dataset.rm,1);addFiles([]);});
+  $("#analyze").disabled=!files.length; $("#s2").classList.toggle("on",files.length>0);
+}
+const drop=$("#drop"), inp=$("#file");
+drop.onclick=()=>inp.click(); inp.onchange=e=>addFiles(e.target.files);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("hover");}; drop.ondragleave=()=>drop.classList.remove("hover");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("hover");addFiles(e.dataTransfer.files);};
+
+/* ---------- Analyse ---------- */
+$("#analyze").onclick=async()=>{
+  const rate=+$("#rate").value||1.38;
+  $("#analyze").disabled=true; $("#bar").classList.remove("hide"); $("#barI").style.width="5%";
+  let rows=[], errs=[];
+  for(const f of files){ const r=parse(await f.text(), f.name.replace(/\.csv$/i,"").replace(/^[0-9a-f]{6,}-/i,"")); rows.push(...r.out); errs.push(...r.errs); }
+  // fusion des doublons (même carte, finition, état, langue)
+  const m=new Map();
+  for(const r of rows){ const k=keyOf(r); if(m.has(k)){ const x=m.get(k); x.qty+=r.qty; if(!x.boxes.includes(r.box)) x.boxes.push(r.box);} else m.set(k,{...r,boxes:[r.box]}); }
+  lines=[...m.values()];
+  // données Scryfall
+  const ids=[...new Set(lines.map(l=>l.sid))], found={};
+  for(let i=0;i<ids.length;i+=75){
+    $("#status").textContent=`Scryfall : ${Math.min(i+75,ids.length)} / ${ids.length} cartes…`;
+    try{
+      const res=await fetch("https://api.scryfall.com/cards/collection",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifiers:ids.slice(i,i+75).map(id=>({id}))})});
+      const j=await res.json(); (j.data||[]).forEach(c=>found[c.id]=c);
+    }catch(e){ $("#status").textContent="Impossible de joindre Scryfall. Ouvre ce fichier dans Chrome, connecté à Internet."; $("#analyze").disabled=false; return; }
+    $("#barI").style.width=`${5+95*Math.min(1,(i+75)/ids.length)}%`;
+    await new Promise(r=>setTimeout(r,110));
+  }
+  for(const l of lines){
+    const c=found[l.sid];
+    l.ok=!!c;
+    if(c){ const iu=c.image_uris||(c.card_faces&&c.card_faces[0].image_uris)||{};
+      l.name=c.name; l.setName=c.set_name; l.set=c.set.toUpperCase(); l.img=iu.small; l.rarity=c.rarity;
+      const usd=l.foil?(+c.prices.usd_foil||+c.prices.usd_etched||null):(+c.prices.usd||null);
+      l.tcg=usd?+(usd*rate).toFixed(2):null; }
+    l.mb=l.mbRaw==null?null:(l.mbCur==="USD"?+(l.mbRaw*rate).toFixed(2):l.mbRaw);
+    const base=Math.max(l.mb||0,l.tcg||0); l.site=base?Math.max(.25,round25(base)):null;
+    l.before=curMap.get(keyOf(l));
+    l.manual="";
+  }
+  lines.sort((a,b)=>(b.site||0)-(a.site||0));
+  lines.errs=errs;
+  $("#status").textContent=`${files.length} fichier(s) analysé(s).`; $("#bar").classList.add("hide");
+  $("#results").classList.remove("hide"); $("#s3").classList.add("on"); $("#analyze").disabled=false;
+  kpis(); render();
+};
+
+const mode=()=>document.querySelector("[name=mode]:checked").value;
+/* Statut selon le mode : Ajouter = la quantité s'additionne au stock du site; Remplacer = la quantité devient le stock */
+function setStatus(){ const add=mode()==="add";
+  for(const l of lines){ l.after=add?(l.before||0)+l.qty:l.qty;
+    l.status=!l.ok?"err":l.before==null?"new":(l.after!==l.before?"chg":"same"); }
+  if(add){ const known=lines.filter(l=>l.ok&&l.before===l.qty).length, okN=lines.filter(l=>l.ok).length;
+    $("#dup").classList.toggle("hide",!(okN&&known/okN>0.8)); } else $("#dup").classList.add("hide");
+}
+function kpis(){
+  setStatus();
+  const big=+$("#big").value||50, ok=lines.filter(l=>l.ok);
+  const total=ok.reduce((a,l)=>a+l.qty,0), val=ok.reduce((a,l)=>a+(priceOf(l)||0)*l.qty,0);
+  const nNew=ok.filter(l=>l.status==="new").reduce((a,l)=>a+l.qty,0);
+  const nErr=lines.filter(l=>!l.ok).length+(lines.errs||[]).length;
+  const nBig=ok.filter(l=>(priceOf(l)||0)>=big).length;
+  $("#kpis").innerHTML=[["Cartes analysées",total],["Valeur au prix du site",money(val)],["Nouvelles pour le site",nNew,"ok"],[`Cartes ≥ ${big} $ à vérifier`,nBig,nBig?"warn":""],["Erreurs",nErr,nErr?"warn":"ok"]]
+    .map(([l,v,c])=>`<div class="kpi ${c||""}"><span>${l}</span><b>${v}</b></div>`).join("");
+}
+const priceOf=l=>l.manual!==""&&+l.manual>0?+l.manual:l.site;
+
+function render(){
+  const q=$("#q").value.toLowerCase().trim(), big=+$("#big").value||50;
+  let list=lines.filter(l=>(!q||(l.name||"").toLowerCase().includes(q)));
+  if(filt==="new") list=list.filter(l=>l.status==="new");
+  if(filt==="chg") list=list.filter(l=>l.status==="chg");
+  if(filt==="big") list=list.filter(l=>l.ok&&(priceOf(l)||0)>=big);
+  if(filt==="err") list=list.filter(l=>!l.ok);
+  const TAG={new:'<span class="tag t-new">Nouvelle</span>',same:'<span class="tag t-same">Déjà sur le site</span>',err:'<span class="tag t-err">Introuvable</span>'};
+  let html=list.map((l,i)=>`<tr>
+    <td>${l.img?`<img src="${esc(l.img)}" alt="" loading="lazy">`:""}</td>
+    <td><div class="nm">${esc(l.name)} ${l.foil?'<span class="tag t-foil">FOIL</span>':""}</div><div class="sub">${esc(l.setName||l.set)} · #${esc(l.num)}${l.lang!=="EN"?" · "+esc(l.lang):""}</div></td>
+    <td class="sub">${esc(l.boxes.join(", "))}</td><td>${esc(l.cond)}</td><td class="n">${l.qty}</td>
+    <td class="n">${money(l.mb)}</td><td class="n">${money(l.tcg)}</td><td class="n"><b>${money(l.site)}</b></td>
+    <td class="n"><input type="number" step="0.01" min="0" placeholder="—" value="${esc(l.manual)}" data-k="${esc(keyOf(l))}" aria-label="Prix manuel ${esc(l.name)}"></td>
+    <td>${l.status==="chg"?`<span class="tag t-chg">Stock ${l.before} → ${l.after}</span>`:TAG[l.status]} ${l.ok&&(priceOf(l)||0)>=big?'<span class="tag t-big">À vérifier</span>':""}</td></tr>`).join("");
+  if(filt==="err"||filt==="all") html+=(lines.errs||[]).map(e=>`<tr><td></td><td colspan="8"><div class="nm">Ligne ${e.line} illisible</div><div class="sub">${esc(e.box)} · ${esc(e.raw)}…</div></td><td><span class="tag t-err">Erreur</span></td></tr>`).join("");
+  $("#rows").innerHTML=html||`<tr><td colspan="10" class="note" style="padding:20px">Aucune carte dans ce filtre.</td></tr>`;
+  $("#rows").querySelectorAll("input").forEach(inp=>inp.onchange=()=>{const l=lines.find(x=>keyOf(x)===inp.dataset.k); l.manual=inp.value; kpis();});
+}
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render();});
+$("#q").oninput=render;
+document.querySelectorAll("[name=mode]").forEach(r=>r.onchange=()=>{ if(lines.length){kpis();render();} }); $("#big").oninput=()=>{ if(lines.length){kpis();render();} };
+
+/* ---------- Export : CSV au format ManaBox + Prix manuel + Boîte ---------- */
+const csvq=v=>{v=String(v??""); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
+$("#export").onclick=()=>{
+  const md=mode();
+  const H="Name,Set code,Set name,Collector number,Foil,Rarity,Quantity,ManaBox ID,Scryfall ID,Purchase price,Misprint,Altered,Signed,Condition,Language,Proxy,Purchase price currency,Added,Prix manuel,Boite";
+  const out=lines.filter(l=>l.ok).map(l=>{ const f=l.raw,u=l.u;
+    return [l.name,l.set,l.setName,l.num,l.foil?"foil":"normal",l.rarity,l.qty,f[u-1],l.sid,l.mb??"",f[u+2]||"false",f[u+3]||"false",f[u+4]||"false",CONDBACK[l.cond]||"near_mint",l.lang.toLowerCase(),f[u+7]||"false","CAD",(f[u+9]||"").trim(),l.manual,l.boxes.join(" + ")].map(csvq).join(",");});
+  const d=new Date(), stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const name=`mana-boreal-${md==="add"?"ajout":"remplacement"}-${stamp}.csv`;
+  const blob=new Blob(["﻿"+H+"\n"+out.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  $("#fname").textContent=name; $("#done").classList.add("show"); $("#s4").classList.add("on");
+};
+$("#copy").onclick=async()=>{
+  const ok=lines.filter(l=>l.ok), md=mode();
+  const txt=`Mise à jour Mana Boréal (${md==="add"?"ajout":"remplacement"}) : ${ok.reduce((a,l)=>a+l.qty,0)} cartes, dont ${ok.filter(l=>l.status==="new").reduce((a,l)=>a+l.qty,0)} nouvelles; valeur ${money(ok.reduce((a,l)=>a+(priceOf(l)||0)*l.qty,0))}; ${ok.filter(l=>l.manual!=="").length} prix manuels.`;
+  try{ await navigator.clipboard.writeText(txt); $("#copy").textContent="Copié ✓"; }catch(e){ $("#copy").textContent="Copie impossible"; }
+  setTimeout(()=>$("#copy").textContent="Copier le résumé",1800);
+};
+}
+</script>
+</body>
+</html>
