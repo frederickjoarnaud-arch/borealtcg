@@ -427,7 +427,7 @@ function renderFilters(){
    + `<select class="chip" id="setSel" aria-label="Série"></select>`
    + `<input class="chip qname" id="q2" type="search" placeholder="Nom de la carte…" aria-label="Recherche par nom">`
    + `<button class="chip ${filt.foil?"on":""}" id="foilBtn">✨ Foil seulement</button>`
-   + `<button class="chip ${filt.land?"on":""}" id="landBtn" title="Afficher seulement les terrains">⛰️ Terrains</button>`
+   + `<select class="chip" id="typeSel" aria-label="Type de carte"></select>`
    + `<select class="chip" id="sort"><option value="price-desc">Prix ↓</option><option value="price-asc">Prix ↑</option><option value="name">Nom A→Z</option></select>`
    + `<span class="count" id="count"></span>`;
   $("#rar").value=filt.rarity; $("#sort").value=filt.sort;
@@ -435,10 +435,10 @@ function renderFilters(){
   $("#rar").onchange=e=>{filt.rarity=e.target.value; render();};
   $("#setSel").onchange=e=>{filt.set=e.target.value; render();};
   $("#q2").value=filt.raw||""; $("#q2").oninput=e=>setQuery(e.target.value,"#q");
-  fillSets();
+  fillSets(); fillTypes();
   $("#sort").onchange=e=>{filt.sort=e.target.value; render();};
   $("#foilBtn").onclick=()=>{filt.foil=!filt.foil; renderFilters(); render();};
-  $("#landBtn").onclick=()=>{filt.land=!filt.land; renderFilters(); render();};
+  $("#typeSel").onchange=e=>{filt.type=e.target.value; render();};
 }
 function visible(){
   let a=(inventory||[]).filter(c=>{
@@ -446,12 +446,21 @@ function visible(){
     if(filt.rarity && c.rarity!==filt.rarity) return false;
     if(filt.set && c.setName!==filt.set) return false;
     if(filt.foil && !c.foil) return false;
-    if(filt.land && !/\bLand\b/.test(c.type||"")) return false;
+    if(filt.type && !hasType(c,filt.type)) return false;
     if(filt.colors.size){ const ci=c.colors.length?c.colors:["C"]; if(![...filt.colors].some(k=>ci.includes(k))) return false; }
     return true; });
   const p=c=>priceOf(c)||0;
   a.sort(filt.sort==="name"?(x,y)=>x.name.localeCompare(y.name):filt.sort==="price-asc"?(x,y)=>p(x)-p(y):(x,y)=>p(y)-p(x));
   return a;
+}
+const TYPES=[["Land","⛰️ Terrains"],["Creature","🐉 Créatures"],["Artifact","⚙️ Artefacts"],["Enchantment","🔮 Enchantements"],["Instant","⚡ Éphémères"],["Sorcery","📜 Rituels"],["Planeswalker","🌀 Planeswalkers"],["Battle","⚔️ Batailles"],["Token","🪙 Jetons"]];
+function hasType(c,t){ return new RegExp("\\b"+t+"\\b").test(c.type||""); }
+function fillTypes(){
+  const sel=$("#typeSel"); if(!sel) return;
+  const n={}; TYPES.forEach(([t])=>n[t]=0); (inventory||[]).forEach(c=>TYPES.forEach(([t])=>{ if(hasType(c,t)) n[t]+=c.qty; }));
+  sel.innerHTML=`<option value="">Tous les types</option>`+TYPES.filter(([t])=>n[t]).map(([t,l])=>`<option value="${t}">${l} (${n[t]})</option>`).join("");
+  if(filt.type && !n[filt.type]) filt.type="";
+  sel.value=filt.type||"";
 }
 function fillSets(){
   const sel=$("#setSel"); if(!sel) return;
@@ -462,7 +471,7 @@ function fillSets(){
   sel.value=filt.set;
 }
 function render(){
-  fillSets();
+  fillSets(); fillTypes();
   const g=$("#grid"); const list=visible();
   $("#count") && ($("#count").textContent=`${list.length} carte${list.length>1?"s":""}`);
   if(!list.length){ g.innerHTML=`<div class="empty">Aucune carte ne correspond… essaie un autre filtre 🧙</div>`; return; }
