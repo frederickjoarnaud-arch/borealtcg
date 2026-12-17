@@ -67,6 +67,9 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px
 .chip.on{border-color:var(--gold);background:#d4a84326}
 .dot{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;display:inline-block;box-shadow:inset -2px -2px 0 #0004}
 select.chip{appearance:none}
+.chip.cpick{padding:6px 13px 6px 7px}
+.cpick .pip{width:22px;height:22px;border-radius:50%;background:var(--mc);color:#1d1a17;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px #0006,0 1px 2px #0008;flex:none}
+.chip.cpick.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 20%,transparent)}
 .count{margin-left:auto;color:var(--muted);font-size:14px}
 /* Mise en page */
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:14px 28px 60px;max-width:1500px;margin:auto}
@@ -420,9 +423,10 @@ async function importFileInner(file){
 
 /* ---------- Rendu ---------- */
 const COLORS=[["W","Blanc"],["U","Bleu"],["B","Noir"],["R","Rouge"],["G","Vert"],["C","Incolore"]];
+const PIP={W:"#f8f6d8",U:"#c1d7e9",B:"#bab1ab",R:"#e49977",G:"#a3c095",C:"#ccc2c0"};
 function renderFilters(){
   const el=$("#filters");
-  el.innerHTML = COLORS.map(([k,l])=>`<button class="chip ${filt.colors.has(k)?"on":""}" data-color="${k}"><span class="dot" style="background:var(--${k})"></span>${l}</button>`).join("")
+  el.innerHTML = COLORS.map(([k,l])=>`<button class="chip cpick ${filt.colors.has(k)?"on":""}" data-color="${k}" style="--mc:${PIP[k]}" aria-pressed="${filt.colors.has(k)}"><span class="pip" aria-hidden="true">${k}</span>${l}</button>`).join("")
    + `<select class="chip" id="rar"><option value="">Toutes raretés</option><option value="common">Commune</option><option value="uncommon">Peu commune</option><option value="rare">Rare</option><option value="mythic">Mythique</option></select>`
    + `<select class="chip" id="setSel" aria-label="Série"></select>`
    + `<input class="chip qname" id="q2" type="search" placeholder="Nom de la carte…" aria-label="Recherche par nom">`
