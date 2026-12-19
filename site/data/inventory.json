@@ -54077,5 +54077,26 @@
 "cond": "NM",
 "lang": "EN",
 "mb": 42.14
+},
+{
+"key": "10d02d37-28ef-461b-9ab4-b17e81f9b85efNM",
+"name": "Aetherize",
+"setName": "Ravnica Remastered",
+"set": "RVR",
+"num": "448",
+"rarity": "uncommon",
+"colors": [
+"U"
+],
+"img": "img/10d02d37-28ef-461b-9ab4-b17e81f9b85e.jpg",
+"imgL": "img/10d02d37-28ef-461b-9ab4-b17e81f9b85e.jpg",
+"usd": 2.92,
+"usd_foil": 6.14,
+"type": "Instant",
+"qty": 1,
+"foil": true,
+"cond": "NM",
+"lang": "EN",
+"mb": 8.86
 }
 ]
