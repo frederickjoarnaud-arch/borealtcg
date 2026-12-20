@@ -24401,27 +24401,6 @@
 "mb": 1.2
 },
 {
-"key": "9bc860fe-af9e-44d8-82e6-da0a24466378fNM",
-"name": "Griselbrand",
-"setName": "Innistrad Remastered",
-"set": "INR",
-"num": "485",
-"rarity": "mythic",
-"colors": [
-"B"
-],
-"img": "img/9bc860fe-af9e-44d8-82e6-da0a24466378.jpg",
-"imgL": "img/9bc860fe-af9e-44d8-82e6-da0a24466378.jpg",
-"usd": 104.61,
-"usd_foil": 134.33,
-"type": "Legendary Creature — Demon",
-"qty": 1,
-"foil": true,
-"cond": "NM",
-"lang": "EN",
-"mb": 185.86
-},
-{
 "key": "0d94ede9-5125-48d9-a707-d7cf2f1b51affNM",
 "name": "Young Deathclaws",
 "setName": "Fallout",
@@ -36889,28 +36868,6 @@
 "cond": "NM",
 "lang": "EN",
 "mb": 14.98
-},
-{
-"key": "e8e9d4cd-f94a-416f-aaa1-0c60bdd58391NM",
-"name": "Steam Vents",
-"setName": "Star Trek",
-"set": "TRK",
-"num": "398",
-"rarity": "rare",
-"colors": [
-"R",
-"U"
-],
-"img": "img/e8e9d4cd-f94a-416f-aaa1-0c60bdd58391.jpg",
-"imgL": "img/e8e9d4cd-f94a-416f-aaa1-0c60bdd58391.jpg",
-"usd": 10.19,
-"usd_foil": 13.13,
-"type": "Land — Island Mountain",
-"qty": 1,
-"foil": false,
-"cond": "NM",
-"lang": "EN",
-"mb": 15.09
 },
 {
 "key": "c1649447-4442-44ce-90f6-a328c123623bNM",
