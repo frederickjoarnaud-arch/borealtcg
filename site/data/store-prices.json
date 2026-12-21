@@ -1,6 +1,6 @@
 {
 "date": "2026-12-19",
-"note": "Prix NM relevés sur facetofacegames.com et imaginaire.com (cartes à 20 $ et plus)",
+"note": "Prix NM relevés sur facetofacegames.com et imaginaire.com (cartes à 20 $ et plus) · 2026-12-21 : relevé élargi à 11 sites (dont Card Kingdom) pour Jace FRA #363 et Sol Ring MB2 #233; les 3 prix les plus bas en rupture de stock sont exclus; quand 5 sites ou plus sont relevés, la médiane n'utilise que les boutiques",
 "prices": {
 "44d23652-077e-4c1f-b640-b284685db911|F": {
 "Face to Face": 32.99,
@@ -345,8 +345,14 @@
 "L'Imaginaire": 21.99
 },
 "707f6fbb-94f6-459b-8a21-bec360b7b668|N": {
-"Face to Face": 94.99,
-"L'Imaginaire": 62.99
+"L'Imaginaire": 59.99,
+"Game Knight": 60.8,
+"The Bard and Bear": 61.05,
+"Free Game": 61.42,
+"Cosmic Radiance": 70.71,
+"Card Kingdom (≈ $ CA)": 89.7,
+"Fetch & Shock": 92.0,
+"Face to Face": 94.99
 },
 "f979fc86-2c7e-49b3-965e-607a203cbfb1|N": {
 "Face to Face": 39.99,
@@ -559,6 +565,14 @@
 },
 "ca55a2b4-f53a-4c76-bd28-8ce49108a322|N": {
 "L'Imaginaire": 47.99
+},
+"d1d8d32d-ebb2-46c2-b909-b7f71d33159e|N": {
+"KadOone": 4.5,
+"Jeux CTG": 4.79,
+"Face to Face": 4.99,
+"401 Games": 5.0,
+"Card Kingdom (≈ $ CA)": 5.51,
+"Hairy Tarantula": 9.0
 }
 }
 }

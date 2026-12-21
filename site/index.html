@@ -367,7 +367,8 @@ function sources(c){
   const s = {};
   if(c.demo) Object.assign(s, c.demo);
   if(c.stores) Object.assign(s, c.stores);
-  if(c.mb) s["Valeur ManaBox (à l'ajout)"] = +c.mb.toFixed(2);
+  /* Relevé élargi (5 boutiques ou plus) : la médiane se fait sur les boutiques seulement */
+  if(c.mb && !(c.stores && Object.keys(c.stores).length>=5)) s["Valeur ManaBox (à l'ajout)"] = +c.mb.toFixed(2);
   const usd = c.foil ? (c.usd_foil||c.usd) : c.usd;
   if(usd) s[TCG] = +(usd*settings.usdcad).toFixed(2);
   return s;
