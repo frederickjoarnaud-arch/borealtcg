@@ -2,8 +2,9 @@
 Usage (depuis la racine du dépôt) : python3 tools/build_inventory.py fichier.csv [--replace]
 - sans --replace : les quantités s'ajoutent à l'inventaire actuel (inventory.json)
 - avec --replace : le fichier devient tout l'inventaire
+- avec --remove : les quantités du fichier sont retirées (cartes vendues)
 Écrit site/data/inventory.json et site/img/<scryfall_id>.jpg, puis met à jour data/inventory-state.json."""
-import json, re, sys, os, time, urllib.request
+import json, re, sys, os, time, datetime, urllib.request
 from PIL import Image
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,12 +33,19 @@ def parse(path):
 def key(r): return f"{r['sid']}|{int(r['foil'])}|{r['cond']}|{r['lang']}"
 
 def main():
-    src, replace = sys.argv[1], '--replace' in sys.argv
+    src, replace, remove = sys.argv[1], '--replace' in sys.argv, '--remove' in sys.argv
+    today = datetime.date.today().isoformat()
+    old_inv_path = os.path.join(SITE, 'data', 'inventory.json')
+    added = {c['key']: c.get('added') for c in json.load(open(old_inv_path))} if os.path.exists(old_inv_path) else {}
     inv_path = os.path.join(REPO, 'data', 'inventory-state.json')
     current = [] if replace or not os.path.exists(inv_path) else json.load(open(inv_path))
     m = {key(r): r for r in current}
     for r in parse(src):
         k = key(r)
+        if remove:
+            if k in m: m[k]['qty'] = max(0, m[k]['qty'] - r['qty'])
+            else: print('pas en stock, ignorée :', r['sid'])
+            continue
         if k in m and not replace:
             m[k]['qty'] += r['qty']
             if r['manual'] is not None: m[k]['manual'] = r['manual']
@@ -73,6 +81,7 @@ def main():
                 "type": c.get("type_line", ""), "qty": r["qty"], "foil": r["foil"], "cond": r["cond"], "lang": r["lang"], "mb": r["mb"]}
         if r.get('manual'): item['manual'] = r['manual']
         if r.get('box'): item['box'] = r['box']
+        item['added'] = added.get(item['key']) or today
         inv.append(item)
     json.dump(rows, open(inv_path, 'w'), ensure_ascii=False)
     json.dump(inv, open(os.path.join(SITE, 'data', 'inventory.json'), 'w'), ensure_ascii=False, indent=0)

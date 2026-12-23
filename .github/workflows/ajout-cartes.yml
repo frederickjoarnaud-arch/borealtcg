@@ -1,0 +1,41 @@
+# Ajout automatique de cartes : dépose un export CSV de ManaBox dans le dossier incoming/
+# (sur github.com : Add file > Upload files). En 2 à 3 minutes, l'inventaire est reconstruit,
+# le CSV est retiré du dossier et Vercel publie le site à jour.
+# Nom de fichier qui commence par « vendu » (ex. vendu-22dec.csv) = cartes vendues : quantités retirées.
+name: Ajout de cartes
+on:
+  push:
+    branches: [main]
+    paths: ['incoming/**.csv']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: inventaire, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - name: Traiter les CSV
+        run: |
+          shopt -s nullglob nocaseglob
+          files=(incoming/*.csv)
+          printf 'Inventaire mis à jour automatiquement\n\n' > /tmp/msg
+          [ ${#files[@]} -eq 0 ] && { echo "Aucun CSV"; exit 0; }
+          for f in "${files[@]}"; do
+            b=$(basename "$f")
+            if [[ "${b,,}" == vendu* ]]; then python tools/build_inventory.py "$f" --remove; else python tools/build_inventory.py "$f"; fi
+            echo "- $b" >> /tmp/msg
+            git rm -q "$f"
+          done
+      - name: Publier
+        run: |
+          git config user.name "Boreal TCG (auto)"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A site data incoming
+          git diff --cached --quiet && exit 0
+          git commit -q -F /tmp/msg
+          git push

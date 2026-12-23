@@ -4,7 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d1f">
-<title>Boreal TCG — Cartes à collectionner du Nord</title>
+<title>Boreal TCG — Cartes Magic à l'unité, expédiées du Québec</title>
+<meta name="description" content="Boreal TCG : plus de 3 000 cartes Magic: The Gathering à l'unité, prix en dollars canadiens, expédiées du Québec. Foils, terrains, Commander, nouveautés chaque semaine.">
+<link rel="canonical" href="https://borealtcg.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boreal TCG">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:url" content="https://borealtcg.vercel.app/">
+<meta property="og:title" content="Boreal TCG — Cartes Magic à l'unité, expédiées du Québec">
+<meta property="og:description" content="Plus de 3 000 cartes en stock, prix en $ CA, sans douane. Trouve la carte qui manque à ton deck.">
+<meta property="og:image" content="https://borealtcg.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script defer src="/_vercel/insights/script.js"></script>
 <meta name="claude:search" content="Boutique en ligne de cartes à collectionner (Magic: The Gathering et autres jeux) à l'unité, thème nuit nordique avec aurores boréales. On parcourt une grille de cartes filtrable par couleur, rareté, série et foil, on ouvre la fiche d'une carte et on remplit un panier. Ressemble à une vitrine de boutique de cartes à collectionner (TCG shop).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cinzel+Decorative:wght@900&family=Cormorant+SC:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +55,25 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px
 .ad b{color:var(--gold2);font-size:14px}
 .ad-lb{max-width:970px;height:90px;margin:18px auto 0;width:calc(100% - 56px)}
 .ads-off .ad{display:none!important}
+.tag.n{background:linear-gradient(90deg,#36d48a,#7ef0c4);color:#062015}
+.hstat{margin-top:12px;color:#7ef0c4;font-weight:700;font-size:15px}
+.more{grid-column:1/-1;justify-self:center;margin:18px auto;padding:12px 26px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-weight:700;cursor:pointer;min-height:48px}
+.howto{max-width:1100px;margin:30px auto 10px;padding:0 28px}
+.howto h2{font-family:Cinzel,serif;font-size:26px;margin-bottom:14px}
+.steps3{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps3 li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.steps3 b{display:block;color:#7ef0c4;margin-bottom:6px}.steps3 span{color:var(--muted);font-size:14px}
+.faqs{margin-top:18px;display:grid;gap:8px}
+.faqs details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.faqs summary{cursor:pointer;font-weight:700}.faqs p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}
+.contact{margin-top:16px;color:var(--muted);text-align:center}.contact a{color:#7ec8ff}
+.cof{display:grid;gap:10px}.cof label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.cof .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:14px;cursor:pointer}
+.cof .opt input{margin-top:3px}.cof .opt small{display:block;color:var(--muted)}
+.ghost{width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font-weight:700;cursor:pointer}
+.ordbox{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:240px;overflow:auto}
+.share{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;margin-top:10px;cursor:pointer}
+@media(max-width:760px){.steps3{grid-template-columns:1fr}.howto{padding:0 14px}}
 /* Hero : cadre de carte */
 .hero{position:relative;margin:18px 28px;border-radius:22px;padding:6px;background:linear-gradient(135deg,var(--gold2),#8a6420 40%,var(--gold) 70%,#5c4216)}
 .hero-in{border-radius:17px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding:38px 40px;overflow:hidden;
@@ -285,8 +317,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
   <div style="position:relative">
     <h1>Ta prochaine carte t'attend <em>dans le Nord</em>.</h1>
     <p>Cartes à collectionner à l'unité, tous jeux confondus : chaque carte est triée à la main, protégée et expédiée du Québec. Complète ton deck ou ta collection à un prix qui laisse de la place pour la suivante.</p>
+    <p class="hstat" id="heroStat"></p>
     <ul class="perks"><li>Expédié du Québec</li><li>Payé en $ CA, sans douane</li><li>Emballage rigide et protégé</li></ul>
-    <a class="cta" href="#grid">Explorer les cartes</a> <a class="cta" href="#" id="heroList" style="background:none;border:1px solid var(--gold2);color:var(--gold2)">📋 Vérifier ma liste</a>
+    <a class="cta" href="#grid">Explorer les cartes</a> <a class="cta" href="#nouveautes" id="heroNew" style="background:none;border:1px solid #7ef0c4;color:#7ef0c4;box-shadow:none">🆕 Arrivages récents</a> <a class="cta" href="#" id="heroList" style="background:none;border:1px solid var(--gold2);color:var(--gold2)">📋 Vérifier ma liste</a>
     <div class="gems"><span class="gem" style="--c:var(--W)"></span><span class="gem" style="--c:var(--U)"></span><span class="gem" style="--c:var(--B)"></span><span class="gem" style="--c:var(--R)"></span><span class="gem" style="--c:var(--G)"></span></div>
   </div>
   <div class="fan" id="fan" style="position:relative"></div>
@@ -302,10 +335,28 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
   </aside>
 </div>
 
+<section class="howto" id="faq">
+  <h2>Comment commander</h2>
+  <ol class="steps3">
+    <li><b>1. Remplis ton panier</b><span>Ajoute tes cartes. Le stock affiché est réel : chaque carte est en main.</span></li>
+    <li><b>2. Envoie ta commande</b><span>En quelques secondes, sans créer de compte. Tu reçois un numéro de commande.</span></li>
+    <li><b>3. Paie par Interac</b><span>On confirme la disponibilité (habituellement en moins de 24 h) et tu paies par virement Interac. Ta commande part ensuite.</span></li>
+  </ol>
+  <div class="faqs">
+    <details><summary>Quels sont les frais de livraison?</summary><p id="faqShip"></p></details>
+    <details><summary>Comment l'état des cartes est-il évalué?</summary><p>Chaque carte est vérifiée à la main. NM = quasi neuve (aucun défaut visible à bout de bras), LP = légère usure sur les bords, MP = usure visible. L'état est indiqué sur chaque fiche.</p></details>
+    <details><summary>Comment mes cartes sont-elles emballées?</summary><p>Pochette individuelle, toploader rigide pour les cartes de valeur, enveloppe protégée ou colis selon la commande.</p></details>
+    <details><summary>Et si une carte ne correspond pas à la description?</summary><p>Écris-nous dans les 7 jours suivant la réception : on règle la situation (échange ou remboursement de la carte).</p></details>
+    <details><summary>Je cherche une carte qui n'est pas sur le site</summary><p>Utilise <b>📋 Ma liste</b> pour vérifier toute ta liste d'un coup, ou écris-nous : de nouvelles cartes arrivent chaque semaine.</p></details>
+    <details><summary>Les taxes sont-elles incluses?</summary><p>Les prix sont affichés en dollars canadiens. Les taxes applicables, s'il y a lieu, sont indiquées à la confirmation de la commande.</p></details>
+  </div>
+  <p class="contact" id="contactLine"></p>
+</section>
+
 <footer>
   <div class="ad ad-lb" style="margin:0 auto"><b>Bannière de pied de page 970 × 90</b>Liens affiliés (protège-cartes, boîtes de deck)</div>
   <p>© 2026 Boreal TCG. Tous droits réservés : le design, les textes, le logo et le code de ce site ne peuvent être copiés ou reproduits sans autorisation.</p>
-  <p>Prototype — images et données de cartes via Scryfall. Magic: The Gathering est une marque de Wizards of the Coast; ce site n'y est pas affilié.</p>
+  <p>Images et données de cartes via Scryfall. Magic: The Gathering est une marque de Wizards of the Coast; ce site n'y est pas affilié.</p>
 </footer>
 
 <div class="veil" id="veil"></div>
@@ -319,7 +370,20 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 
 <script>
 /* ---------- Réglages ---------- */
-const DEFAULTS = { store:"Boreal TCG", usdcad:1.38, adjust:0, ads:true, tcg:"floor", fanMin:15, fanMax:20, owner:false };
+const DEFAULTS = { store:"Boreal TCG", usdcad:1.38, adjust:0, ads:false, tcg:"floor", fanMin:15, fanMax:20, owner:false };
+/* ---------- Configuration de la boutique (à ajuster) ---------- */
+const SHOP = {
+  email: "",            /* courriel qui reçoit les commandes, ex. "commandes@borealtcg.ca" */
+  instagram: "",        /* ex. "borealtcg" */
+  facebook: "",         /* ex. "borealtcg" (page Facebook / Messenger) */
+  ship: [
+    {id:"pickup", label:"Ramassage sur rendez-vous", desc:"Gratuit", price:0},
+    {id:"letter", label:"Enveloppe protégée (Postes Canada, non suivie)", desc:"3 $, gratuite dès 50 $", price:3, freeFrom:50, max:100},
+    {id:"tracked", label:"Colis suivi (Postes Canada)", desc:"15 $, gratuit dès 150 $", price:15, freeFrom:150}
+  ]
+};
+const NEW_DAYS = 10;  /* une carte est « Nouveau » pendant 10 jours après son ajout */
+const STOCK_BASE = "2026-12-20";  /* le stock de départ (avant cette date) n'est pas marqué « Nouveau » */
 const CONDFR={NM:"Quasi neuve (NM)",LP:"Légèrement jouée (LP)",MP:"Modérément jouée (MP)",HP:"Très jouée (HP)",DMG:"Endommagée"};
 const LANGFR={EN:"Anglais",FR:"Français",JA:"Japonais",DE:"Allemand",ES:"Espagnol",IT:"Italien",PT:"Portugais"};
 const TCG = "TCGplayer — prix marché (via Scryfall, converti en CAD)";
@@ -350,7 +414,10 @@ let STORE_DATE = "";  /* date du relevé Face to Face / L'Imaginaire (data/store
 let PRESET = [];   /* chargé depuis data/inventory.json */
 let inventory = null;
 let cart = load("mb_cart", {});
-let filt = { q:"", colors:new Set(), rarity:"", set:"", foil:false, sort:"price-desc" };
+let filt = { q:"", colors:new Set(), rarity:"", set:"", foil:false, sort:"price-desc", price:"", newOnly:false };
+const PAGE = 60; let shown = PAGE, lastSig = "";
+const isNew = c => !!c.added && c.added >= STOCK_BASE && (Date.now()-Date.parse(c.added))/864e5 <= NEW_DAYS;
+let NEW_N = 0;
 
 /* ---------- Utilitaires ---------- */
 function load(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
@@ -449,9 +516,13 @@ function renderFilters(){
    + `<input class="chip qname" id="q2" type="search" placeholder="Nom de la carte…" aria-label="Recherche par nom">`
    + `<button class="chip ${filt.foil?"on":""}" id="foilBtn">✨ Foil seulement</button>`
    + `<select class="chip" id="typeSel" aria-label="Type de carte"></select>`
-   + `<select class="chip" id="sort"><option value="price-desc">Prix ↓</option><option value="price-asc">Prix ↑</option><option value="name">Nom A→Z</option></select>`
+   + `<select class="chip" id="priceSel" aria-label="Prix"><option value="">Tous les prix</option><option value="0-1">Moins de 1 $</option><option value="1-5">1 à 5 $</option><option value="5-20">5 à 20 $</option><option value="20-100">20 à 100 $</option><option value="100-1e9">100 $ et plus</option></select>`
+   + (NEW_N?`<button class="chip ${filt.newOnly?"on":""}" id="newBtn">🆕 Nouveautés (${NEW_N})</button>`:"")
+   + `<select class="chip" id="sort"><option value="price-desc">Prix ↓</option><option value="new">Plus récentes</option><option value="price-asc">Prix ↑</option><option value="name">Nom A→Z</option></select>`
    + `<span class="count" id="count"></span>`;
-  $("#rar").value=filt.rarity; $("#sort").value=filt.sort;
+  $("#rar").value=filt.rarity; $("#sort").value=filt.sort; $("#priceSel").value=filt.price;
+  $("#priceSel").onchange=e=>{filt.price=e.target.value; render();};
+  if($("#newBtn")) $("#newBtn").onclick=()=>{filt.newOnly=!filt.newOnly; renderFilters(); render();};
   el.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{const k=b.dataset.color; filt.colors.has(k)?filt.colors.delete(k):filt.colors.add(k); renderFilters(); render();});
   $("#rar").onchange=e=>{filt.rarity=e.target.value; render();};
   $("#setSel").onchange=e=>{filt.set=e.target.value; render();};
@@ -467,11 +538,14 @@ function visible(){
     if(filt.rarity && c.rarity!==filt.rarity) return false;
     if(filt.set && c.setName!==filt.set) return false;
     if(filt.foil && !c.foil) return false;
+    if(c.qty<=0 && !settings.owner) return false;
+    if(filt.newOnly && !isNew(c)) return false;
+    if(filt.price){ const [lo,hi]=filt.price.split("-").map(Number), v=priceOf(c)||0; if(v<lo||v>=hi) return false; }
     if(filt.type && !hasType(c,filt.type)) return false;
     if(filt.colors.size){ const ci=c.colors.length?c.colors:["C"]; if(![...filt.colors].some(k=>ci.includes(k))) return false; }
     return true; });
   const p=c=>priceOf(c)||0;
-  a.sort(filt.sort==="name"?(x,y)=>x.name.localeCompare(y.name):filt.sort==="price-asc"?(x,y)=>p(x)-p(y):(x,y)=>p(y)-p(x));
+  a.sort(filt.sort==="new"?(x,y)=>(y.added||"").localeCompare(x.added||"")||p(y)-p(x):filt.sort==="name"?(x,y)=>x.name.localeCompare(y.name):filt.sort==="price-asc"?(x,y)=>p(x)-p(y):(x,y)=>p(y)-p(x));
   return a;
 }
 const TYPES=[["Land","⛰️ Terrains"],["Creature","🐉 Créatures"],["Artifact","⚙️ Artefacts"],["Enchantment","🔮 Enchantements"],["Instant","⚡ Éphémères"],["Sorcery","📜 Rituels"],["Planeswalker","🌀 Planeswalkers"],["Battle","⚔️ Batailles"],["Token","🪙 Jetons"]];
@@ -493,18 +567,24 @@ function fillSets(){
 }
 function render(){
   fillSets(); fillTypes();
-  const g=$("#grid"); const list=visible();
-  $("#count") && ($("#count").textContent=`${list.length} carte${list.length>1?"s":""}`);
+  const g=$("#grid"); const all=visible();
+  const sig=JSON.stringify([filt.q,[...filt.colors],filt.rarity,filt.set,filt.foil,filt.sort,filt.price,filt.newOnly,filt.type]);
+  if(sig!==lastSig){ shown=PAGE; lastSig=sig; }
+  const list=all.slice(0,shown);
+  $("#count") && ($("#count").textContent=`${all.length} carte${all.length>1?"s":""}`);
   if(!list.length){ g.innerHTML=`<div class="empty">Aucune carte ne correspond… essaie un autre filtre 🧙</div>`; return; }
   const AD=`<div class="ad ad-tile"><b>Pub intégrée</b>Format « carte » mêlé à la grille<br>(ex. 1 pub aux 8 cartes)</div>`;
   g.innerHTML=list.map((c,i)=>{ const inCart=cart[c.key]||0; const left=c.qty-inCart;
     return (i>0&&i%8===0?AD:"")+`<div class="tile" style="--fc:var(--${frame(c)})">
       <div class="art ${c.foil?"foil":""}" data-open="${c.key}"><img loading="lazy" src="${c.img}" alt="${escA(c.name)}">
-        <div class="tags"><span class="tag">${c.cond}</span>${c.foil?'<span class="tag f">FOIL</span>':""}${c.lang&&c.lang!=="EN"?`<span class="tag">${c.lang}</span>`:""}</div></div>
+        <div class="tags">${isNew(c)?'<span class="tag n">NOUVEAU</span>':""}<span class="tag">${c.cond}</span>${c.foil?'<span class="tag f">FOIL</span>':""}${c.lang&&c.lang!=="EN"?`<span class="tag">${c.lang}</span>`:""}</div></div>
       <div class="namebar"><div class="name">${c.name}</div><div class="set">${c.setName} · #${c.num}</div></div>
       <div class="row"><div class="price">${money(priceOf(c))}<small>en dollars canadiens</small></div>
       <button class="add" data-add="${c.key}" ${left<=0?"disabled":""}>${left<=0?"Épuisé":"Ajouter"}</button></div>
-      <div class="stock">${left} en stock</div></div>`; }).join("");
+      <div class="stock">${left} en stock</div></div>`; }).join("")
+    + (all.length>shown?`<button class="more" id="more">Voir plus de cartes (${all.length-shown} autres)</button>`:"");
+  const mb=$("#more"); if(mb){ mb.onclick=()=>{ shown+=PAGE; render(); };
+    if(shown<PAGE*3 && "IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ io.disconnect(); shown+=PAGE; render(); } },{rootMargin:"600px"}); io.observe(mb); } }
   g.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));
   g.querySelectorAll("[data-open]").forEach(a=>{ a.onclick=()=>openCard(a.dataset.open);
     a.onmousemove=e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; a.style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;};
@@ -559,8 +639,13 @@ function openCard(k){
         <li><span>Finition</span>${c.foil?"Foil":"Régulière"}</li>
         <li><span>En stock</span>${Math.max(0,c.qty-(cart[c.key]||0))}</li></ul>
       <p class="note">Prix en dollars canadiens, taxes en sus. Expédié du Québec dans un emballage rigide.</p>`}
-      <button class="big" data-add="${c.key}">Ajouter au panier</button></div>`;
+      <button class="big" data-add="${c.key}" ${c.qty-(cart[c.key]||0)<=0?"disabled":""}>${c.qty-(cart[c.key]||0)<=0?"Épuisé":"Ajouter au panier"}</button>
+      <button class="share" id="shareBtn">🔗 Partager cette carte</button></div>`;
   $("#mbox [data-add]").onclick=()=>{addToCart(k); closeAll();};
+  const url=location.origin+location.pathname+"#carte="+encodeURIComponent(k);
+  try{ history.replaceState(null,"","#carte="+encodeURIComponent(k)); }catch(e){}
+  $("#shareBtn").onclick=async()=>{ const t=`${c.name}${c.foil?" (foil)":""} — ${money(priceOf(c))} chez Boreal TCG`;
+    try{ if(navigator.share){ await navigator.share({title:c.name,text:t,url}); return; } await navigator.clipboard.writeText(url); toast("Lien copié ✨"); }catch(e){ if(e&&e.name!=="AbortError") prompt("Copie ce lien :",url); } };
   show("#modal");
 }
 
@@ -574,15 +659,61 @@ function openCart(){
   $("#drawerBody").innerHTML=items.length?items.map(([k,q])=>{const c=byKey(k),p=priceOf(c)||0; total+=p*q;
     return `<div class="line"><img src="${c.img}"><div style="flex:1"><div>${c.name}</div><div class="set">${c.cond}${c.foil?" · Foil":""} · ${money(p)}</div></div>
     <div class="q"><button data-m="${k}">−</button>${q}<button data-p="${k}">+</button></div></div>`;}).join(""):`<p class="note">Ton panier est vide. Va chercher ta prochaine bombe! 💣</p>`;
-  const ship = total>=50||!total?0:5;
+  const so=shipOpt(), ship=shipCost(so,total);
   $("#drawerFoot").innerHTML=`<div class="row"><span>Sous-total</span><b>${money(total)}</b></div>
-    <div class="row"><span>Livraison ${total<50?"(gratuite dès 50 $)":""}</span><b>${money(ship)}</b></div>
+    <div class="row"><span>Livraison (${so.label.split(" (")[0].toLowerCase()})</span><b>${money(ship)}</b></div>
     <div class="row" style="font-size:18px"><span>Total avant taxes</span><b class="price">${money(total+ship)}</b></div>
     <button class="big" id="checkout" ${items.length?"":"disabled"}>Passer la commande</button>`;
   $("#drawerBody").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cart[b.dataset.m]--; save("mb_cart",cart); render(); openCart();});
   $("#drawerBody").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{addToCart(b.dataset.p); openCart();});
-  const co=$("#checkout"); if(co) co.onclick=()=>toast("Démo : le paiement (Stripe/Square) sera branché à l'étape 3");
+  const co=$("#checkout"); if(co) co.onclick=openCheckout;
   show("#drawer");
+}
+let buyer=load("bt_buyer",{name:"",email:"",ship:"letter",addr:"",note:""});
+const shipOpt=()=>SHOP.ship.find(s=>s.id===buyer.ship)||SHOP.ship[0];
+const shipCost=(s,total)=>!total||(s.freeFrom&&total>=s.freeFrom)?0:s.price;
+function cartLines(){ return Object.entries(cart).filter(([k,q])=>q>0&&byKey(k)).map(([k,q])=>({c:byKey(k),q,p:priceOf(byKey(k))||0})); }
+function openCheckout(){
+  const lines=cartLines(), total=lines.reduce((a,l)=>a+l.p*l.q,0);
+  $("#drawerTitle").textContent="Ta commande";
+  $("#drawerBody").innerHTML=`<form class="cof" id="cof">
+    <label>Ton nom<input class="ain" name="name" required maxlength="80" autocomplete="name" value="${escA(buyer.name)}"></label>
+    <label>Ton courriel<input class="ain" name="email" type="email" required maxlength="120" autocomplete="email" value="${escA(buyer.email)}"></label>
+    <div class="note" style="margin:4px 0 0">Mode de livraison</div>
+    ${SHOP.ship.map(s=>{ const off=s.max&&total>s.max; return `<label class="opt"><input type="radio" name="ship" value="${s.id}" ${buyer.ship===s.id&&!off?"checked":""} ${off?"disabled":""}><span>${s.label}<small>${s.desc}${off?` · pour les commandes de moins de ${s.max} $`:""}</small></span></label>`; }).join("")}
+    <label id="addrL">Adresse de livraison<textarea class="ain" name="addr" rows="3" maxlength="300" autocomplete="street-address">${escA(buyer.addr)}</textarea></label>
+    <label>Note (facultatif)<textarea class="ain" name="note" rows="2" maxlength="300" placeholder="ex. disponibilités pour le ramassage">${escA(buyer.note)}</textarea></label>
+    <button class="big" type="submit">Continuer</button>
+    <button class="ghost" type="button" id="backCart">← Retour au panier</button></form>`;
+  const f=$("#cof");
+  const sync=()=>{ const s=f.querySelector("[name=ship]:checked"); if(!s){ const first=f.querySelector("[name=ship]:not(:disabled)"); if(first) first.checked=true; }
+    const id=(f.querySelector("[name=ship]:checked")||{}).value; $("#addrL").style.display=id==="pickup"?"none":"grid"; f.addr.required=id!=="pickup";
+    buyer.ship=id; const so=shipOpt(), ship=shipCost(so,total);
+    $("#drawerFoot").innerHTML=`<div class="row"><span>Sous-total</span><b>${money(total)}</b></div><div class="row"><span>Livraison</span><b>${money(ship)}</b></div><div class="row" style="font-size:18px"><span>Total avant taxes</span><b class="price">${money(total+ship)}</b></div>`; };
+  f.querySelectorAll("[name=ship]").forEach(x=>x.onchange=sync); sync();
+  $("#backCart").onclick=openCart;
+  f.onsubmit=e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(f)); buyer={name:clean(d.name),email:clean(d.email),ship:d.ship,addr:String(d.addr||"").slice(0,300),note:String(d.note||"").slice(0,300)}; save("bt_buyer",buyer); finishOrder(); };
+}
+function finishOrder(){
+  const lines=cartLines(), total=lines.reduce((a,l)=>a+l.p*l.q,0), so=shipOpt(), ship=shipCost(so,total);
+  const now=new Date(), num="BT-"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  const txt=[`Commande ${num} — Boreal TCG`,`Nom : ${buyer.name}`,`Courriel : ${buyer.email}`,`Livraison : ${so.label}`,
+    so.id!=="pickup"?`Adresse : ${buyer.addr.replace(/\n/g,", ")}`:null, buyer.note?`Note : ${buyer.note}`:null,"",
+    ...lines.map(l=>`${l.q} × ${l.c.name} [${l.c.set} #${l.c.num}] ${l.c.cond}${l.c.foil?" foil":""}${l.c.lang&&l.c.lang!=="EN"?" "+l.c.lang:""} — ${money(l.p*l.q)}`),"",
+    `Sous-total : ${money(total)}`,`Livraison : ${money(ship)}`,`Total avant taxes : ${money(total+ship)}`].filter(x=>x!==null).join("\n");
+  const mail=SHOP.email?`mailto:${SHOP.email}?subject=${encodeURIComponent("Commande "+num)}&body=${encodeURIComponent(txt)}`:"";
+  $("#drawerTitle").textContent="Dernière étape";
+  $("#drawerBody").innerHTML=`<p style="font-size:15px">Ta commande <b>${num}</b> est prête. Envoie-la-nous :</p>
+    ${mail?`<a class="big" style="display:block;text-align:center;text-decoration:none" href="${mail}" id="sendMail">📧 Envoyer par courriel</a>`:""}
+    <button class="${mail?"ghost":"big"}" id="copyOrd">📋 Copier la commande</button>
+    ${SHOP.facebook?`<a class="ghost" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://m.me/${encodeURIComponent(SHOP.facebook)}">💬 Messenger</a>`:""}
+    ${SHOP.instagram?`<a class="ghost" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(SHOP.instagram)}">📸 Instagram</a>`:""}
+    <p class="note">${mail?"Pas d'application courriel? Copie la commande et colle-la dans un message.":"Copie la commande et colle-la dans un message à Boreal TCG."} On confirme la disponibilité, habituellement en moins de 24 h, puis on t'envoie les instructions de paiement par virement Interac.</p>
+    <div class="ordbox">${escA(txt)}</div>
+    <button class="ghost" id="doneOrd">J'ai envoyé ma commande — vider le panier</button>`;
+  $("#drawerFoot").innerHTML="";
+  $("#copyOrd").onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Commande copiée ✨"); }catch(e){ prompt("Copie ta commande :",txt); } };
+  $("#doneOrd").onclick=()=>{ cart={}; save("mb_cart",cart); render(); closeAll(); toast("Merci! On te répond très vite 🙏"); };
 }
 
 /* ---------- Panneau d'inventaire ---------- */
@@ -885,20 +1016,36 @@ function lkRun(){
 
 /* ---------- Ouverture / fermeture ---------- */
 function show(s){ $("#veil").classList.add("show"); $(s).classList.add("show"); }
-function closeAll(){ adminOpen=false; ["#veil","#drawer","#modal"].forEach(s=>$(s).classList.remove("show")); }
+function closeAll(){ if(/^#carte=/.test(location.hash)){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} } adminOpen=false; ["#veil","#drawer","#modal"].forEach(s=>$(s).classList.remove("show")); }
 document.addEventListener("click",e=>{ if(e.target.matches("[data-close]")||e.target.id==="veil"||e.target.id==="modal") closeAll(); });
 document.addEventListener("keydown",e=>e.key==="Escape"&&closeAll());
 $("#cartBtn").onclick=openCart; $("#listBtn").onclick=openListChecker; $("#heroList").onclick=e=>{e.preventDefault(); openListChecker();}; $("#adminBtn").onclick=openAdmin;
 function setQuery(v,other){ filt.raw=v; filt.q=v.toLowerCase().trim(); const o=$(other); if(o) o.value=v; render(); }
 $("#q").oninput=e=>setQuery(e.target.value,"#q2");
 
+function afterLoad(){
+  const inStock=inventory.filter(c=>c.qty>0), n=inStock.reduce((a,c)=>a+c.qty,0), nw=NEW_N=inStock.filter(isNew).length;
+  $("#heroNew").style.display=nw?"":"none"; renderFilters(); render();
+  $("#heroStat").textContent=`${n.toLocaleString("fr-CA")} cartes en stock${nw?` · ${nw} nouveautés récentes`:""}`;
+  const fs=SHOP.ship.map(s=>`${s.label} : ${s.desc.toLowerCase()}`).join(". ");
+  $("#faqShip").textContent=fs+". Expédié du Québec, payé en dollars canadiens, sans frais de douane.";
+  const links=[SHOP.email&&`<a href="mailto:${SHOP.email}">${SHOP.email}</a>`,SHOP.instagram&&`<a href="https://instagram.com/${SHOP.instagram}" target="_blank" rel="noopener">Instagram @${SHOP.instagram}</a>`,SHOP.facebook&&`<a href="https://facebook.com/${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>`].filter(Boolean);
+  $("#contactLine").innerHTML=links.length?"Nous joindre : "+links.join(" · "):"";
+  const qs=new URLSearchParams(location.search).get("q"); if(qs){ setQuery(qs,"#q"); $("#q").value=qs; }
+  routeHash();
+}
+function routeHash(){
+  const m=location.hash.match(/^#carte=(.+)$/); if(m){ const k=decodeURIComponent(m[1]); if(byKey(k)) openCard(k); return; }
+  if(location.hash==="#nouveautes"){ filt.newOnly=true; filt.sort="new"; renderFilters(); render(); $("#filters").scrollIntoView({behavior:"smooth"}); }
+}
+window.addEventListener("hashchange",routeHash);
 async function loadDemo(){ EDITS={}; applyEdits(); }
 settings={...DEFAULTS,...settings}; if(settings.store==="Mana Boréal") settings.store="Boreal TCG"; $("#storeName").textContent=settings.store; applyAds();
 
 renderFilters();
 Promise.all([fetch("data/inventory.json",{cache:"no-cache"}).then(r=>r.json()),
   fetch("data/store-prices.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
-  .then(([d,sp])=>{ const P=(sp&&sp.prices)||{}; d.forEach(c=>{ const s=P[c.key.slice(0,36)+(c.foil?"|F":"|N")]; if(s) c.stores=s; }); STORE_DATE=(sp&&sp.date)||""; PRESET=d; applyEdits();})
+  .then(([d,sp])=>{ const P=(sp&&sp.prices)||{}; d.forEach(c=>{ const s=P[c.key.slice(0,36)+(c.foil?"|F":"|N")]; if(s) c.stores=s; }); STORE_DATE=(sp&&sp.date)||""; PRESET=d; applyEdits(); afterLoad();})
   .catch(()=>{ $("#grid").innerHTML=`<div class="empty">Inventaire indisponible pour le moment.</div>`; });
 /* Connexion aux capacités de l'artefact : admin (propriétaire/éditeurs), base partagée, photos */
 (async()=>{
