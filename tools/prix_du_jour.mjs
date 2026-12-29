@@ -14,10 +14,13 @@ const affiche = b => Math.max(.25, Math.ceil(b * 4) / 4 - .01), age = d => (new 
 async function api(u, o = {}, essais = 3) {
   for (let i = 1; ; i++) {
     try { const r = await fetch(u, { ...o, headers: { 'User-Agent': UA, Accept: 'application/json', ...o.headers }, signal: AbortSignal.timeout(o.delai || 30000) });
-      if (r.ok) return await r.json(); if (r.status === 404 || r.status === 403) throw Object.assign(new Error('HTTP ' + r.status), { fin: true }); throw new Error('HTTP ' + r.status); }
+      if (r.ok) return await r.json(); if (r.status === 429 && o.lent) { o.lent(+r.headers.get('retry-after') || 20); throw new Error('HTTP 429'); } if (r.status === 404 || r.status === 403) throw Object.assign(new Error('HTTP ' + r.status), { fin: true }); throw new Error('HTTP ' + r.status); }
     catch (e) { if (e.fin || i >= essais) throw e; await nap(3000 * i); }
   }
 }
+/* Rythme commun : une demande à la fois toutes les « pas » ms; on ralentit dès que le service le demande (429) */
+let pas = 420, libre = 0, freins = 0; const rythme = async () => { const t = Math.max(Date.now(), libre); libre = t + pas; await nap(t - Date.now()); };
+const lent = s => { if (Date.now() + s * 1000 > libre) { libre = Date.now() + Math.min(s, 90) * 1000; pas = Math.min(1500, pas * 1.12); freins++; } };
 async function parLots(liste, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < liste.length) await fn(liste[i++]); })); }
 
 /* ---------- Cartes du site ---------- */
@@ -48,15 +51,17 @@ try {
   etat[CK] = n; dit('Card Kingdom', n);
 } catch (e) { etat[CK] = 'indisponible : ' + e.message; }
 
+const BOUT = [['f2f', 'Face to Face', 'facetofacegames.com'], ['401', '401 Games', 'store.401games.ca'], ['wt', "Wizard's Tower", 'wizardtower.com'], ['hg', 'Hairy Tarantula', 'hairyt.com'], ['hg', 'Game Knight', 'gameknight.ca']];
+const cheres = T.filter(c => Math.max(c.mb || 0, c.ref || 0) >= 9.75 || Object.keys(brut.cartes[c.k] || {}).length);
 /* ---------- Snapcaster : toutes les cartes ---------- */
 const NOMS = [[/^401 games/i, '401 Games'], [/^face to face/i, 'Face to Face'], [/^game ?knight/i, 'Game Knight'], [/^hairy tarantula/i, 'Hairy Tarantula'], [/^wizard.?s tower/i, "Wizard's Tower"]];
 const S = 'https://api.snapcaster.ca/api/v1/', VN = {}; for (const v of (await api(S + 'vendor/vendors?is_active=true')).data || []) VN[v.slug] = (NOMS.find(([r]) => r.test(v.name)) || [, v.name.trim()])[1];
-const parNom = {}; T.forEach(c => (parNom[c.n] ??= []).push(c)); let errS = 0, faits = 0; const noms = Object.keys(parNom), stock = {};
-await parLots(noms, 3, async nom => {
+const parNom = {}; T.forEach(c => (parNom[c.n] ??= []).push(c)); const valeur = c => Math.max(c.ref || 0, c.mb || 0), noms = Object.keys(parNom).sort((a, b) => Math.max(...parNom[b].map(valeur)) - Math.max(...parNom[a].map(valeur))), stock = {}; let errS = 0, faits = 0, rates = [];
+const chercher = async nom => {
   try {
     const vus = parNom[nom], hit = Object.fromEntries(vus.map(c => [c.k, {}]));
     for (let p = 1; p <= 12; p++) {
-      const rs = (await api(S + `catalog/search?region=ca&mode=singles&tcg=mtg&keyword=${encodeURIComponent(nom)}&sortBy=price-asc&maxResultsPerPage=100&pageNumber=${p}`)).data?.results || [];
+      await rythme(); const rs = (await api(S + `catalog/search?region=ca&mode=singles&tcg=mtg&keyword=${encodeURIComponent(nom)}&sortBy=price-asc&maxResultsPerPage=100&pageNumber=${p}`, { lent }, 6)).data?.results || [];
       for (const r of rs) {
         if ((r.condition && !/^(NM|Near)/i.test(r.condition)) || (r.language && !/^(EN|English)$/i.test(r.language)) || !(r.price > 0)) continue;
         const pr = String(r.printing || ''), foil = /foil|etched/i.test(pr) && !/non/i.test(pr);
@@ -66,16 +71,16 @@ await parLots(noms, 3, async nom => {
       if (rs.length < 100) break;
     }
     Object.assign(stock, hit);
-  } catch (e) { errS++; if (errS < 5) dit('Snapcaster', nom, e.message); }
-  if (++faits % 500 === 0) dit('Snapcaster', faits, '/', noms.length);
-});
+  } catch (e) { errS++; rates.push(nom); if (errS < 5) dit('Snapcaster', nom, e.message); }
+  if (++faits % 500 === 0) dit('Snapcaster', faits, '/', noms.length, '· pas', pas | 0, '· freins', freins);
+};
+const grandes = lireGrandes();   // en même temps que Snapcaster
+await parLots(noms, 3, chercher); if (rates.length) { dit('deuxième passage', rates.length); await nap(60000); const l = rates; rates = []; errS = 0; await parLots(l, 2, chercher); }
 if (errS > noms.length * .05) throw new Error(`Snapcaster : ${errS} erreurs sur ${noms.length}. Les prix restent ceux d'hier.`);
 etat.Snapcaster = Object.values(stock).filter(h => Object.keys(h).length).length; dit('Snapcaster', etat.Snapcaster, 'cartes trouvées,', errS, 'erreurs');
 
 /* ---------- Grandes boutiques, lecture directe : cartes d'environ 10 $ et plus ---------- */
-const BOUT = [['f2f', 'Face to Face', 'facetofacegames.com'], ['401', '401 Games', 'store.401games.ca'], ['wt', "Wizard's Tower", 'wizardtower.com'], ['hg', 'Hairy Tarantula', 'hairyt.com'], ['hg', 'Game Knight', 'gameknight.ca']];
-const cheres = T.filter(c => Math.max(c.mb || 0, c.ref || 0) >= 9.75 || Object.keys(brut.cartes[c.k] || {}).length);
-await Promise.all(BOUT.map(async ([mode, nom, dom]) => {
+async function lireGrandes() { return Promise.all(BOUT.map(async ([mode, nom, dom]) => {
   const B = 'https://' + dom, H = { headers: { Cookie: 'localization=CA; cart_currency=CAD' } }, g = async u => { await nap(350); return api(B + u, H); };
   let err = 0, n = 0, faits = 0;
   try {
@@ -105,14 +110,15 @@ await Promise.all(BOUT.map(async ([mode, nom, dom]) => {
     etat[nom] = n;
   } catch (e) { etat[nom] = 'indisponible : ' + e.message; }
   dit(nom, etat[nom]);
-}));
+})); }
+await grandes;
 
 /* ---------- Calcul ---------- */
 const GRANDES = ['Face to Face', '401 Games', "L'Imaginaire", "Wizard's Tower", 'Hairy Tarantula', 'Game Knight', CK];
 const prix = {}, tcg = {}, oos = [], cartesBrut = {}, attente = {}, retenus = [], bouge = []; let vieux = 0;
 const ancien = k => { const s = avant.prices?.[k]; return s == null ? null : typeof s === 'number' ? s : med(Object.values(s)); };
 for (const c of L) {
-  if (c.usd) tcg[c.k] = c.usd; if (!c.ok) { const a = ancien(c.k); if (a) prix[c.k] = a; continue; }
+  if (c.usd) tcg[c.k] = c.usd; if (!c.ok || !stock[c.k]) { const a = ancien(c.k); if (a) prix[c.k] = a; continue; }
   const o = off[c.k], sc = { ...(stock[c.k] || {}) }, prec = brut.cartes[c.k] || {};
   for (const g of GRANDES) {
     if (!o[g] && sc[g]) o[g] = [sc[g], true]; delete sc[g];
