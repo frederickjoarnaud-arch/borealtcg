@@ -464,7 +464,7 @@ function sources(c){
   if(c.demo) Object.assign(s, c.demo);
   if(c.stores) Object.assign(s, c.stores);
   /* Relevé élargi (3 boutiques ou plus) : la médiane se fait sur les boutiques seulement */
-  if(c.mb && !(c.stores && Object.keys(c.stores).length>=3)) s["Valeur ManaBox (à l'ajout)"] = +c.mb.toFixed(2);
+  if(c.mb && !c.stores) s["Valeur ManaBox (à l'ajout)"] = +c.mb.toFixed(2);
   const usd = c.foil ? (c.usd_foil||c.usd) : c.usd;
   if(usd) s[TCG] = +(usd*settings.usdcad).toFixed(2);
   return s;
@@ -1078,7 +1078,7 @@ Promise.all([fetch("data/inventory.json",{cache:"no-cache"}).then(r=>r.json()),
   fetch("data/store-prices.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
   /* Ajustements faits dans la page /gestion : écart de quantité (d) et prix manuel (m) */
   Promise.race([fetch("/api/stock").then(r=>r.ok?r.json():{}).catch(()=>({})),new Promise(r=>setTimeout(r,4000,{}))])])
-  .then(([d,sp,aj])=>{ d.forEach(c=>{ const e=aj&&aj[c.key]; if(!e) return; if(e.d) c.qty=Math.max(0,c.qty+e.d); if(e.m>0) c.manual=e.m; }); const P=(sp&&sp.prices)||{}; d.forEach(c=>{ const s=P[c.key.slice(0,36)+(c.foil?"|F":"|N")]; if(s) c.stores=s; }); const O=new Set((sp&&sp.oos)||[]); d.forEach(c=>{ c.oos=O.has(c.key.slice(0,36)+(c.foil?"|F":"|N")); }); STORE_DATE=(sp&&sp.date)||""; PRESET=d; applyEdits(); afterLoad();})
+  .then(([d,sp,aj])=>{ d.forEach(c=>{ const e=aj&&aj[c.key]; if(!e) return; if(e.d) c.qty=Math.max(0,c.qty+e.d); if(e.m>0) c.manual=e.m; }); const P=(sp&&sp.prices)||{}; d.forEach(c=>{ const k=c.key.slice(0,36)+(c.foil?"|F":"|N"), s=P[k], t=((sp&&sp.tcg)||{})[k]; if(s) c.stores=typeof s==="number"?{"Médiane des boutiques":s}:s; if(t){ if(c.foil) c.usd_foil=t; else c.usd=t; } }); const O=new Set((sp&&sp.oos)||[]); d.forEach(c=>{ c.oos=O.has(c.key.slice(0,36)+(c.foil?"|F":"|N")); }); STORE_DATE=(sp&&sp.date)||""; PRESET=d; applyEdits(); afterLoad();})
   .catch(()=>{ $("#grid").innerHTML=`<div class="empty">Inventaire indisponible pour le moment.</div>`; });
 /* Connexion aux capacités de l'artefact : admin (propriétaire/éditeurs), base partagée, photos */
 (async()=>{

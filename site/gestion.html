@@ -95,7 +95,7 @@ function porte(creer,msg){
 async function ouvrir(){
   $("#info").textContent="Chargement des cartes…";
   const [inv,sp,ed]=await Promise.all([fetch("/data/inventory.json",{cache:"no-cache"}).then(r=>r.json()),fetch("/data/store-prices.json",{cache:"no-cache"}).then(r=>r.json()),api("/api/stock?direct=1")]);
-  const O=new Set(sp.oos||[]); inv.forEach(c=>{ const k=c.key.slice(0,36)+(c.foil?"|F":"|N"); c.stores=(sp.prices||{})[k]; c.oos=O.has(k); c.txt=plat(`${c.name} ${c.setName} ${c.set} ${c.num}`); if(!/^https?:/.test(c.img)) c.img="/"+c.img; });
+  const O=new Set(sp.oos||[]); inv.forEach(c=>{ const k=c.key.slice(0,36)+(c.foil?"|F":"|N"); const s=(sp.prices||{})[k], t=(sp.tcg||{})[k]; c.stores=typeof s==="number"?{m:s}:s; if(t){ if(c.foil) c.usd_foil=t; else c.usd=t; } c.oos=O.has(k); c.txt=plat(`${c.name} ${c.setName} ${c.set} ${c.num}`); if(!/^https?:/.test(c.img)) c.img="/"+c.img; });
   C=inv; E=ed; $("#outils").hidden=$("#sortir").hidden=false; rendre();
 }
 (async()=>{ try{ const s=await api("/api/session"), code=(location.hash.match(/^#activer=(.+)$/)||[])[1];

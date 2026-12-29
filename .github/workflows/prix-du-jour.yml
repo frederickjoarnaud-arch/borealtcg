@@ -1,0 +1,30 @@
+# Prix de toutes les cartes, chaque matin vers 5 h 15 (heure de l'Est), et après chaque ajout de cartes.
+# En cas de problème, rien n'est publié : le site garde les prix de la veille et GitHub avise par courriel.
+name: Prix du jour
+on:
+  schedule: [{ cron: '17 10 * * *' }]
+  workflow_run: { workflows: ['Ajout de cartes'], types: [completed] }
+  workflow_dispatch:
+  push:
+    branches: [main, essai-stockage]
+    paths: ['tools/prix_du_jour.mjs']
+permissions: { contents: write }
+concurrency: { group: 'prix-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  prix:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/prix_du_jour.mjs
+      - name: Publier
+        run: |
+          git config user.name "La Table Mythique (auto)"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/store-prices.json data/releve-prix.json data/rapport-prix.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Prix du jour"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
