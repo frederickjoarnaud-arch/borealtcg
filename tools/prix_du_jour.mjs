@@ -15,7 +15,7 @@ async function api(u, o = {}, essais = 3) {
   for (let i = 1; ; i++) {
     try { const r = await fetch(u, { ...o, headers: { 'User-Agent': UA, Accept: 'application/json', ...o.headers }, signal: AbortSignal.timeout(o.delai || 30000) });
       if (r.ok) return await r.json(); if (r.status === 429 && o.lent) { o.lent(+r.headers.get('retry-after') || 20); throw new Error('HTTP 429'); } if (r.status === 404 || r.status === 403) throw Object.assign(new Error('HTTP ' + r.status), { fin: true }); throw new Error('HTTP ' + r.status); }
-    catch (e) { if (e.fin || i >= essais) throw e; await nap(3000 * i); }
+    catch (e) { if (e.fin || i >= essais) throw e; await nap(/429/.test(e.message) ? 15000 * i : 3000 * i); }
   }
 }
 /* Rythme commun : une demande à la fois toutes les « pas » ms; on ralentit dès que le service le demande (429) */
@@ -29,8 +29,8 @@ const cartes = new Map();
 for (const c of inv) { const k = c.key.slice(0, 36) + (c.foil ? '|F' : '|N'); if (c.qty > 0 && !cartes.has(k)) cartes.set(k, { k, id: k.slice(0, 36), f: !!c.foil, mb: c.mb, usd: c.foil ? c.usd_foil || c.usd : c.usd }); }
 const L = [...cartes.values()], ids = [...new Set(L.map(c => c.id))], sf = {};
 for (let i = 0; i < ids.length; i += 75) {
-  const j = await api('https://api.scryfall.com/cards/collection', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifiers: ids.slice(i, i + 75).map(id => ({ id })) }) });
-  j.data.forEach(x => sf[x.id] = x); await nap(150);
+  const j = await api('https://api.scryfall.com/cards/collection', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ identifiers: ids.slice(i, i + 75).map(id => ({ id })) }) , lent: () => {} }, 6);
+  j.data.forEach(x => sf[x.id] = x); await nap(600);
 }
 for (const c of L) {
   const x = sf[c.id]; if (!x) continue; const p = x.prices, v = c.f ? p.usd_foil || p.usd_etched || p.usd : p.usd;
