@@ -1075,8 +1075,10 @@ settings={...DEFAULTS,...settings}; if(/^(Mana Boréal|Boreal TCG)$/.test(settin
 
 renderFilters();
 Promise.all([fetch("data/inventory.json",{cache:"no-cache"}).then(r=>r.json()),
-  fetch("data/store-prices.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))])
-  .then(([d,sp])=>{ const P=(sp&&sp.prices)||{}; d.forEach(c=>{ const s=P[c.key.slice(0,36)+(c.foil?"|F":"|N")]; if(s) c.stores=s; }); const O=new Set((sp&&sp.oos)||[]); d.forEach(c=>{ c.oos=O.has(c.key.slice(0,36)+(c.foil?"|F":"|N")); }); STORE_DATE=(sp&&sp.date)||""; PRESET=d; applyEdits(); afterLoad();})
+  fetch("data/store-prices.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+  /* Ajustements faits dans la page /gestion : écart de quantité (d) et prix manuel (m) */
+  Promise.race([fetch("/api/stock").then(r=>r.ok?r.json():{}).catch(()=>({})),new Promise(r=>setTimeout(r,4000,{}))])])
+  .then(([d,sp,aj])=>{ d.forEach(c=>{ const e=aj&&aj[c.key]; if(!e) return; if(e.d) c.qty=Math.max(0,c.qty+e.d); if(e.m>0) c.manual=e.m; }); const P=(sp&&sp.prices)||{}; d.forEach(c=>{ const s=P[c.key.slice(0,36)+(c.foil?"|F":"|N")]; if(s) c.stores=s; }); const O=new Set((sp&&sp.oos)||[]); d.forEach(c=>{ c.oos=O.has(c.key.slice(0,36)+(c.foil?"|F":"|N")); }); STORE_DATE=(sp&&sp.date)||""; PRESET=d; applyEdits(); afterLoad();})
   .catch(()=>{ $("#grid").innerHTML=`<div class="empty">Inventaire indisponible pour le moment.</div>`; });
 /* Connexion aux capacités de l'artefact : admin (propriétaire/éditeurs), base partagée, photos */
 (async()=>{

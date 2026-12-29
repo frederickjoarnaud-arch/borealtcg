@@ -28,14 +28,22 @@ Boutique en ligne de cartes à collectionner à l'unité, expédiées du Québec
    ```
 4. Publier les changements sur GitHub : Vercel met le site à jour tout seul.
 
+## Gestion en ligne
+
+`/gestion` (mot de passe) : retirer ou remettre une carte, changer une quantité, fixer un prix. Effet sur le site en moins d'une minute, sans republier.
+- Les changements sont des **écarts** ajoutés à `site/data/inventory.json`, gardés dans le stockage privé Vercel Blob `gestion-inventaire` (`stock.json`, lu par `api/stock.js`).
+  Un ajout par CSV s'additionne donc correctement à une carte déjà retirée.
+- Avant de modifier `inventory.json` à la main ou avec `--replace`, consulter `/api/stock` pour ne pas compter un retrait deux fois.
+- Mot de passe oublié : générer un nouveau code, mettre son empreinte SHA-256 dans `INI` (`lib/acces.js`), publier, puis ouvrir `/gestion#activer=<code>`.
+
 ## Prix
 
-Prix affiché = la plus haute valeur entre la valeur ManaBox et le prix marché TCGplayer (via Scryfall, converti en CAD),
-arrondi à x,24 / x,49 / x,74 / x,99. Un prix manuel remplace ce calcul.
+Prix affiché = médiane des boutiques suivies (`tools/calculer_prix.py`); prix TCGplayer si la carte est en rupture partout.
+Cartes non comparées : la plus haute valeur entre ManaBox et TCGplayer. Arrondi à x,24 / x,49 / x,74 / x,99. Un prix manuel remplace ce calcul.
 
 ## Hébergement (Vercel)
 
-Le site est statique : Vercel sert le dossier `site/` tel quel (voir `vercel.json`). Aucune clé secrète ne doit être mise dans ce dépôt.
+Vercel sert le dossier `site/` et les fonctions `api/` (voir `vercel.json`). Aucune clé secrète ne doit être mise dans ce dépôt.
 
 ---
 Images et données de cartes : Scryfall. Magic: The Gathering est une marque de Wizards of the Coast; ce site n'y est pas affilié.

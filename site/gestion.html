@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d0b1a"><title>Gestion — La Table Mythique</title>
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090814;--bg2:#100e22;--card:#17142e;--line:#3a3363;--v:#b7a5ff;--ink:#17122e;--text:#f4f1e6;--muted:#b3abd4;--rouge:#ff8a7a;--vert:#58dca0}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}[hidden]{display:none!important}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:#0d0b1af5;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 760px)/2))}
+.haut{display:flex;align-items:center;gap:10px}.haut img{width:34px;height:34px}.haut b{font-family:Philosopher,serif;font-size:20px;flex:1;line-height:1.1}
+main{max-width:792px;margin:auto;padding:16px}
+.lien{color:var(--v);background:none;border:0;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+#q{margin-top:10px}
+.vues{display:flex;gap:8px;margin-top:10px}.vues button{flex:1;border:1px solid var(--line);background:none;border-radius:10px;min-height:44px;padding:0 6px;font-size:15px;color:var(--muted)}
+.vues button[aria-pressed=true]{background:var(--v);color:var(--ink);border-color:var(--v);font-weight:700}
+#info{color:var(--muted);font-size:15px;margin-bottom:12px}
+.c{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.c>img{width:72px;aspect-ratio:488/680;border-radius:5px;background:var(--card);object-fit:cover}.c.zero>img{filter:grayscale(1);opacity:.5}
+.c h2{font-size:17px;line-height:1.25}.c .d{color:var(--muted);font-size:14px;margin:2px 0 4px}.c .p{font-weight:700;font-variant-numeric:tabular-nums}.c .p small{font-weight:500;color:var(--v)}
+.actes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.b{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px}
+.pas{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card)}.pas button{width:46px;height:44px;border:0;background:none;font-size:22px}.pas b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.pas button:disabled{opacity:.35}.b.r{color:var(--rouge)}.b.g{color:var(--vert)}
+.fp{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.fp input{flex:1 1 120px}.plein{background:var(--v);color:var(--ink);border-color:var(--v);font-weight:700}
+#porte{max-width:420px;margin:32px auto;display:grid;gap:14px}#porte h1{font-family:Philosopher,serif;font-size:28px;line-height:1.15}#porte label{display:grid;gap:6px;font-size:15px;color:var(--muted)}#porte input{color:var(--text)}
+#porte p{color:var(--muted)}#err{color:var(--rouge)!important;min-height:1.4em}
+#avis{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:480px;margin:auto;background:var(--text);color:var(--ink);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:600;z-index:9}
+#avis span{flex:1}#avis button{border:0;background:var(--ink);color:var(--text);border-radius:8px;min-height:40px;padding:0 14px}
+</style></head><body>
+<header><div class="haut"><img src="emblem.webp" alt=""><b>Gestion de l'inventaire</b><button class="lien" id="sortir" hidden>Quitter</button></div>
+<div id="outils" hidden><input id="q" type="search" placeholder="Nom de la carte ou série" aria-label="Chercher une carte" autocomplete="off">
+<div class="vues" role="group" aria-label="Cartes affichées"><button data-v="vente" aria-pressed="true">En vente</button><button data-v="zero" aria-pressed="false">Retirées</button><button data-v="modif" aria-pressed="false">Modifiées</button></div></div></header>
+<main><form id="porte" hidden></form><p id="info" role="status">Chargement…</p><div id="liste"></div></main>
+<div id="avis" role="status" hidden><span></span><button hidden>Annuler</button></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), $$=n=>n==null?"Sans prix":n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
+const plat=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let C=[],E={},vue="vente",ouvert="",max=40;
+async function api(u,corps){
+  const r=await fetch(u,corps?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corps)}:{cache:"no-store"});
+  const j=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(j.erreur||"Le serveur ne répond pas. Réessaie."),{code:r.status}); return j;
+}
+/* Même calcul de prix que le site */
+const med=a=>{a=a.filter(x=>x>0).sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):null};
+function auto(c){ const usd=c.foil?(c.usd_foil||c.usd):c.usd, tcg=usd?+(usd*1.38).toFixed(2):null, st=Object.values(c.stores||{});
+  const b=c.oos&&tcg?tcg:st.length?med(st):c.mb?Math.max(c.mb,tcg||0):tcg; return b==null?null:Math.max(.25,Math.ceil(b*4)/4-.01); }
+const qte=c=>Math.max(0,c.qty+((E[c.key]||{}).d||0)), prix=c=>(E[c.key]||{}).m||auto(c);
+let minut;
+function avis(t,annuler){ clearTimeout(minut); const a=$("#avis"),b=a.querySelector("button"); a.querySelector("span").textContent=t; b.hidden=!annuler; b.onclick=()=>{a.hidden=true;annuler();}; a.hidden=false; minut=setTimeout(()=>a.hidden=true,annuler?7000:4000); }
+/* Les changements partent un à la fois, dans l'ordre des touches */
+let file=Promise.resolve();
+function changer(c,patch,texte,sansAnnuler){
+  const av=E[c.key]||{}, retour={}; if("d" in patch) retour.d=av.d||0; if("m" in patch) retour.m=av.m||null;
+  const n={...av,...patch,t:Date.now()}; if(!n.d) delete n.d; if(!n.m) delete n.m; if(n.d||n.m) E[c.key]=n; else delete E[c.key]; rendre();
+  file=file.then(()=>api("/api/stock",{cle:c.key,...patch})).then(()=>avis(texte,sansAnnuler?null:()=>changer(c,retour,"Changement annulé",true)))
+    .catch(async e=>{ if(e.code===401){ porte(false,e.message); return; } avis("Pas enregistré : "+e.message); try{ E=await api("/api/stock?direct=1"); rendre(); }catch(_){} });
+}
+function rendre(){
+  const mots=plat($("#q").value).split(/\s+/).filter(Boolean), foil=mots.includes("foil"), m=mots.filter(x=>x!=="foil");
+  const L=C.filter(c=>(vue==="modif"?E[c.key]:vue==="zero"?!qte(c):qte(c)>0)&&(!foil||c.foil)&&m.every(x=>c.txt.includes(x)))
+    .sort(vue==="modif"?(a,b)=>(E[b.key].t||0)-(E[a.key].t||0):(a,b)=>(prix(b)||0)-(prix(a)||0)), n=L.reduce((a,c)=>a+qte(c),0);
+  $("#info").textContent=!L.length?(m.length||foil?"Aucune carte trouvée dans cette vue.":vue==="zero"?"Aucune carte retirée.":"Aucune modification pour l'instant."):vue==="vente"?`${n.toLocaleString("fr-CA")} carte${n>1?"s":""} en vente · ${L.reduce((a,c)=>a+qte(c)*(prix(c)||0),0).toLocaleString("fr-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0})}`:`${L.length} fiche${L.length>1?"s":""}`;
+  $("#liste").innerHTML=L.slice(0,max).map(c=>{ const q=qte(c),man=(E[c.key]||{}).m;
+    return `<article class="c${q?"":" zero"}" data-k="${esc(c.key)}"><img src="${esc(c.img)}" alt="" loading="lazy"><div><h2>${esc(c.name)}</h2>
+    <p class="d">${esc(c.setName)} · n° ${esc(c.num)} · ${esc(c.cond)}${c.foil?" · Foil":""}${c.lang&&c.lang!=="EN"?" · "+esc(c.lang):""}</p><p class="p">${$$(prix(c))}${man?" <small>prix manuel</small>":""}</p>
+    <div class="actes"><div class="pas"><button data-a="moins" aria-label="Enlever un exemplaire" ${q?"":"disabled"}>−</button><b aria-label="Quantité">${q}</b><button data-a="plus" aria-label="Ajouter un exemplaire">+</button></div>
+    ${q?'<button class="b r" data-a="retirer">Retirer</button>':'<button class="b g" data-a="remettre">Remettre</button>'}<button class="b" data-a="prix" aria-expanded="${ouvert===c.key}">Prix</button></div>
+    ${ouvert===c.key?`<form class="fp"><input name="m" inputmode="decimal" aria-label="Nouveau prix en dollars" placeholder="Nouveau prix, ex. 120" value="${man?String(man).replace(".",","):""}"><button class="b plein">Enregistrer</button>${man?'<button class="b" type="button" data-a="auto">Prix automatique</button>':""}</form>`:""}</div></article>`; }).join("")
+    +(L.length>max?`<button class="b" id="plus" style="width:100%;margin-top:12px">Voir plus de cartes</button>`:"");
+}
+$("#liste").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; if(b.id==="plus"){ max+=40; return rendre(); }
+  const art=b.closest(".c"), c=C.find(x=>x.key===art.dataset.k), a=b.dataset.a, d=(E[c.key]||{}).d||0, q=qte(c); if(!a) return;
+  if(a==="moins") changer(c,{d:q-1-c.qty},`${c.name} : ${q-1} en vente`); if(a==="plus") changer(c,{d:q+1-c.qty},`${c.name} : ${q+1} en vente`);
+  if(a==="retirer") changer(c,{d:-c.qty},`${c.name} retirée du site`); if(a==="remettre") changer(c,{d:c.qty>0?0:1-c.qty},`${c.name} remise en vente`);
+  if(a==="auto"){ ouvert=""; changer(c,{m:null},`${c.name} : prix automatique`); }
+  if(a==="prix"){ ouvert=ouvert===c.key?"":c.key; rendre(); const i=$(".fp input"); if(i) i.focus(); } };
+$("#liste").onsubmit=e=>{ e.preventDefault(); const c=C.find(x=>x.key===e.target.closest(".c").dataset.k), v=+e.target.m.value.replace(/[\s$]/g,"").replace(",",".");
+  if(!(v>0&&v<=100000)) return avis("Entre un prix plus grand que 0, ex. 120 ou 12,50"); ouvert=""; changer(c,{m:Math.round(v*100)/100},`${c.name} : ${$$(v)}`); };
+$("#q").oninput=()=>{ max=40; rendre(); };
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ vue=b.dataset.v; max=40; document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b)); rendre(); });
+$("#sortir").onclick=async()=>{ await api("/api/session",{action:"sortir"}).catch(()=>{}); porte(false); };
+function porte(creer,msg){
+  $("#outils").hidden=$("#sortir").hidden=true; $("#liste").innerHTML=""; $("#info").textContent=""; const f=$("#porte"); f.hidden=false;
+  f.innerHTML=creer?`<h1>Choisis ton mot de passe</h1><p>Il protège la gestion de ton inventaire. Au moins 10 caractères, différent de tes autres mots de passe.</p><input type="text" autocomplete="username" value="La Table Mythique" hidden>
+    <label>Mot de passe<input id="p1" type="password" autocomplete="new-password" required minlength="10"></label><label>Encore une fois<input id="p2" type="password" autocomplete="new-password" required></label><p id="err" role="alert"></p><button class="b plein">Activer la gestion</button>`
+  :`<h1>Entre ton mot de passe</h1><input type="text" autocomplete="username" value="La Table Mythique" hidden><label>Mot de passe<input id="p1" type="password" autocomplete="current-password" required></label><p id="err" role="alert"></p><button class="b plein">Ouvrir la gestion</button>`;
+  $("#err").textContent=msg||""; $("#p1").focus();
+  f.onsubmit=async e=>{ e.preventDefault(); const mdp=$("#p1").value, b=f.querySelector("button"); if(creer&&mdp!==$("#p2").value) return $("#err").textContent="Les deux mots de passe sont différents.";
+    b.disabled=true; $("#err").textContent=""; try{ await api("/api/session",creer?{action:"activer",code:creer,mdp}:{action:"entrer",mdp}); history.replaceState(null,"",location.pathname); f.hidden=true; f.innerHTML=""; await ouvrir(); }
+    catch(x){ b.disabled=false; if(x.code===409&&creer){ history.replaceState(null,"",location.pathname); return porte(false,x.message); } if($("#err")) $("#err").textContent=x.message; else $("#info").textContent=x.message; } };
+}
+async function ouvrir(){
+  $("#info").textContent="Chargement des cartes…";
+  const [inv,sp,ed]=await Promise.all([fetch("/data/inventory.json",{cache:"no-cache"}).then(r=>r.json()),fetch("/data/store-prices.json",{cache:"no-cache"}).then(r=>r.json()),api("/api/stock?direct=1")]);
+  const O=new Set(sp.oos||[]); inv.forEach(c=>{ const k=c.key.slice(0,36)+(c.foil?"|F":"|N"); c.stores=(sp.prices||{})[k]; c.oos=O.has(k); c.txt=plat(`${c.name} ${c.setName} ${c.set} ${c.num}`); if(!/^https?:/.test(c.img)) c.img="/"+c.img; });
+  C=inv; E=ed; $("#outils").hidden=$("#sortir").hidden=false; rendre();
+}
+(async()=>{ try{ const s=await api("/api/session"), code=(location.hash.match(/^#activer=(.+)$/)||[])[1];
+  if(s.connecte) await ouvrir(); else if(s.active) porte(false); else if(code) porte(code); else $("#info").textContent="La gestion n'est pas encore activée. Ouvre le lien d'activation reçu.";
+ }catch(e){ $("#info").textContent=e.message; } })();
+</script></body></html>
