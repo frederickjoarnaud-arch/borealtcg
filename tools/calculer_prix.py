@@ -2,7 +2,7 @@
 Règle (29 déc. 2026) : prix = médiane des boutiques suivies ; TCGplayer seulement si aucune boutique n'a la carte en stock.
 Usage : python3 tools/calculer_prix.py  (depuis la racine du dépôt)"""
 import json, statistics
-RELEVES = [('tools/releve-2026-12-21', 1.4401), ('tools/releve-2026-12-29', 1.44)]   # dossier, taux USD -> CAD
+RELEVES = [('tools/releve-2026-12-21', 1.4401), ('tools/releve-2026-12-29', 1.44), ('tools/releve-2026-12-29b', 1.44)]   # dossier, taux USD -> CAD
 VALIDES = {'707f6fbb-94f6-459b-8a21-bec360b7b668|N', 'd1d8d32d-ebb2-46c2-b909-b7f71d33159e|N'}  # prix validés à la main
 MAJ = [('Face to Face','f2f'),('401 Games','401'),("L'Imaginaire",'imaginaire'),("Wizard's Tower",'wt'),
        ('Hairy Tarantula','hairyt'),('Game Knight','gameknight'),('Card Kingdom (≈ $ CA)','ck')]
