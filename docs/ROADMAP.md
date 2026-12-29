@@ -1,8 +1,8 @@
-# Feuille de route — Boreal TCG
+# Feuille de route — La Table Mythique
 
 ## Phase 1 — Fondations ✅ en cours
 - [x] Dépôt GitHub `borealtcg`
-- [x] Site statique (design Boreal TCG, version cellulaire, filtres, vitrine)
+- [x] Site statique (design La Table Mythique, version cellulaire, filtres, vitrine)
 - [x] Inventaire de la boîte bleu-noir (130 cartes) et images
 - [x] Outil d'import ManaBox + script de mise à jour de l'inventaire
 - [ ] Compte Vercel relié au dépôt → site public en ligne
@@ -25,7 +25,7 @@
 - [ ] Commandes tests réelles
 
 ## Phase 4 — Vendeurs
-- [ ] Consignation (les cartes des clients vendues par Boreal TCG)
+- [ ] Consignation (les cartes des clients vendues par La Table Mythique)
 - [ ] Comptes vendeurs avec leur propre inventaire (règles RLS déjà prévues)
 - [ ] Stripe Connect : commission et versements aux vendeurs
 - [ ] Contrat vendeur et gestion des litiges

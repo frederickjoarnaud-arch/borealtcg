@@ -1,4 +1,4 @@
-"""Met à jour l'inventaire de Boreal TCG à partir d'un CSV de l'outil d'import (ou d'un export ManaBox brut).
+"""Met à jour l'inventaire de La Table Mythique à partir d'un CSV de l'outil d'import (ou d'un export ManaBox brut).
 Usage (depuis la racine du dépôt) : python3 tools/build_inventory.py fichier.csv [--replace]
 - sans --replace : les quantités s'ajoutent à l'inventaire actuel (inventory.json)
 - avec --replace : le fichier devient tout l'inventaire

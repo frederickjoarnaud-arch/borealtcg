@@ -1,4 +1,4 @@
--- Boreal TCG : schéma de la phase 2 (comptes, vendeurs, inventaire, commandes)
+-- La Table Mythique : schéma de la phase 2 (comptes, vendeurs, inventaire, commandes)
 -- À exécuter dans Supabase : SQL Editor > New query > coller > Run.
 -- La sécurité repose sur les règles RLS ci-dessous : chaque vendeur ne voit et ne modifie que ses propres cartes.
 

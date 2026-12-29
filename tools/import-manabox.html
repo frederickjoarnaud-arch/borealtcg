@@ -243,7 +243,7 @@ $("#export").onclick=()=>{
   const out=lines.filter(l=>l.ok).map(l=>{ const f=l.raw,u=l.u;
     return [l.name,l.set,l.setName,l.num,l.foil?"foil":"normal",l.rarity,l.qty,f[u-1],l.sid,l.mb??"",f[u+2]||"false",f[u+3]||"false",f[u+4]||"false",CONDBACK[l.cond]||"near_mint",l.lang.toLowerCase(),f[u+7]||"false","CAD",(f[u+9]||"").trim(),l.manual,l.boxes.join(" + ")].map(csvq).join(",");});
   const d=new Date(), stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const name=`mana-boreal-${md==="add"?"ajout":"remplacement"}-${stamp}.csv`;
+  const name=`table-mythique-${md==="add"?"ajout":"remplacement"}-${stamp}.csv`;
   const blob=new Blob(["﻿"+H+"\n"+out.join("\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
   $("#fname").textContent=name; $("#done").classList.add("show"); $("#s4").classList.add("on");

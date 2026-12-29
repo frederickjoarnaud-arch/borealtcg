@@ -1,4 +1,4 @@
-# Boreal TCG
+# La Table Mythique
 
 Boutique en ligne de cartes à collectionner à l'unité, expédiées du Québec.
 *Cards from the North.*
