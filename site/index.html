@@ -224,7 +224,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
   header{flex-wrap:wrap;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
   .logo{flex:1}
   .logo svg{width:38px;height:38px}
-  .logo b{font-size:20px}
+  .logo b{font-size:18px;line-height:1;white-space:normal;max-width:90px;display:block}.hbtn{padding-inline:10px}
   .logo small{font-size:10px}
   .search{order:3;flex-basis:100%;max-width:none}
   .hbtn{padding:8px 11px}
@@ -330,6 +330,7 @@ footer{background:#090814}
   <div class="search"><span>🔍</span><input id="q" placeholder="Chercher une carte, une extension…"></div>
   <button class="hbtn hide" id="adminBtn" title="Gestion de l'inventaire" aria-label="Inventaire">⚙️ <span class="lbl">Inventaire</span></button>
   <button class="hbtn" id="listBtn" title="Vérifier ma liste de cartes" aria-label="Vérifier ma liste">📋 <span class="lbl">Ma liste</span></button>
+  <button class="hbtn" id="langBtn" onclick="changerLangue()" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
   <button class="hbtn" id="cartBtn" aria-label="Panier">🛒 <span class="lbl">Panier</span> <span class="badge" id="cartCount">0</span></button>
 </header>
 
@@ -393,6 +394,7 @@ footer{background:#090814}
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script>
 /* ---------- Réglages ---------- */
 const DEFAULTS = { store:"La Table Mythique", usdcad:1.38, adjust:0, ads:false, tcg:"floor", fanMin:15, fanMax:20, owner:false };
@@ -402,9 +404,9 @@ const SHOP = {
   instagram: "",        /* ex. "latablemythique" */
   facebook: "",         /* ex. "latablemythique" (page Facebook / Messenger) */
   ship: [
-    {id:"pickup", label:"Ramassage sur rendez-vous", desc:"Gratuit", price:0},
-    {id:"letter", label:"Enveloppe protégée (Postes Canada, non suivie)", desc:"3 $, gratuite dès 50 $", price:3, freeFrom:50, max:100},
-    {id:"tracked", label:"Colis suivi (Postes Canada)", desc:"15 $, gratuit dès 150 $", price:15, freeFrom:150}
+    {id:"pickup", label:"Ramassage sur rendez-vous", en:"Pickup by appointment", desc:"Gratuit", price:0},
+    {id:"letter", label:"Enveloppe protégée (Postes Canada, non suivie)", en:"Protected envelope (Canada Post, untracked)", desc:"3 $, gratuite dès 50 $", price:3, freeFrom:50, max:100},
+    {id:"tracked", label:"Colis suivi (Postes Canada)", en:"Tracked parcel (Canada Post)", desc:"15 $, gratuit dès 150 $", price:15, freeFrom:150}
   ]
 };
 const NEW_DAYS = 10;  /* une carte est « Nouveau » pendant 10 jours après son ajout */
@@ -448,7 +450,9 @@ let NEW_N = 0;
 function load(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 const $ = s => document.querySelector(s);
-const money = n => n==null||isNaN(n) ? "—" : n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
+if(LANG==="en"){ const b=$("#langBtn"); b.textContent="FR"; b.lang="fr"; b.title="Passer au français"; b.setAttribute("aria-label","Passer au français"); }
+const LOC=L("fr-CA","en-CA");
+const money = n => n==null||isNaN(n) ? "—" : n.toLocaleString(LOC,{style:"currency",currency:"CAD"});
 function median(arr){ const a=arr.filter(x=>x>0).sort((x,y)=>x-y); if(!a.length) return null; const m=Math.floor(a.length/2); return a.length%2?a[m]:(a[m-1]+a[m])/2; }
 const round25 = n => Math.ceil(n*4)/4 - 0.01; // ex. 2.62 -> 2.74 (prix « psychologique »)
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1800); }
@@ -469,7 +473,8 @@ function sources(c){
    floor = médiane des autres sources, jamais sous TCGplayer · median = TCGplayer compte dans la médiane · ignore = exclu */
 function basePrice(c){
   const s=sources(c), tcg=s[TCG]||null;
-  if(c.oos && tcg) return tcg;  /* en rupture dans toutes les boutiques du relevé : prix TCGplayer */
+  if(c.oos && tcg) return tcg;  /* en rupture dans toutes les boutiques suivies : prix TCGplayer */
+  const st=Object.values(c.stores||{}); if(st.length) return median(st);  /* sinon : médiane des boutiques suivies, sans plancher TCGplayer */
   if(settings.tcg==="median") return median(Object.values(s));
   const others=Object.entries(s).filter(([k])=>k!==TCG).map(([,v])=>v);
   const m=median(others);
@@ -659,7 +664,7 @@ function openCard(k){
       <table><tr><th>Source</th><th>Prix (CAD)</th></tr>
       ${Object.entries(s).map(([k,v])=>`<tr><td>${k}</td><td>${money(v)}</td></tr>`).join("")}
       <tr class="med"><td>Base de calcul</td><td>${money(basePrice(c))}</td></tr></table>
-      <p class="note">${c.demo?"⚠️ Prix des boutiques = valeurs d'exemple pour la démo. ":""}${c.stores&&STORE_DATE?`Prix Face to Face / L'Imaginaire (NM) relevés le ${STORE_DATE}. `:""}Prix affiché = ${TCG_LABEL[settings.tcg]}, ${settings.adjust>=0?"+":""}${settings.adjust} %, arrondi au 0,25 $ supérieur moins 1 ¢.</p>` : `<ul class="facts">
+      <p class="note">${c.demo?"⚠️ Prix des boutiques = valeurs d'exemple pour la démo. ":""}${c.stores&&STORE_DATE?`Prix des boutiques suivies (NM), dernier relevé le ${STORE_DATE}. `:""}Prix affiché = ${c.oos?"prix TCGplayer (rupture dans toutes les boutiques)":c.stores?"médiane des boutiques suivies":TCG_LABEL[settings.tcg]}, ${settings.adjust>=0?"+":""}${settings.adjust} %, arrondi au 0,25 $ supérieur moins 1 ¢.</p>` : `<ul class="facts">
         <li><span>État</span>${CONDFR[c.cond]||c.cond}</li>
         <li><span>Langue</span>${LANGFR[c.lang||"EN"]||c.lang}</li>
         <li><span>Finition</span>${c.foil?"Foil":"Régulière"}</li>
@@ -670,8 +675,8 @@ function openCard(k){
   $("#mbox [data-add]").onclick=()=>{addToCart(k); closeAll();};
   const url=location.origin+location.pathname+"#carte="+encodeURIComponent(k);
   try{ history.replaceState(null,"","#carte="+encodeURIComponent(k)); }catch(e){}
-  $("#shareBtn").onclick=async()=>{ const t=`${c.name}${c.foil?" (foil)":""} — ${money(priceOf(c))} chez La Table Mythique`;
-    try{ if(navigator.share){ await navigator.share({title:c.name,text:t,url}); return; } await navigator.clipboard.writeText(url); toast("Lien copié ✨"); }catch(e){ if(e&&e.name!=="AbortError") prompt("Copie ce lien :",url); } };
+  $("#shareBtn").onclick=async()=>{ const t=`${c.name}${c.foil?" (foil)":""} — ${money(priceOf(c))} ${L("chez","at")} La Table Mythique`;
+    try{ if(navigator.share){ await navigator.share({title:c.name,text:t,url}); return; } await navigator.clipboard.writeText(url); toast("Lien copié ✨"); }catch(e){ if(e&&e.name!=="AbortError") prompt(L("Copie ce lien :","Copy this link:"),url); } };
   show("#modal");
 }
 
@@ -723,11 +728,11 @@ function openCheckout(){
 function finishOrder(){
   const lines=cartLines(), total=lines.reduce((a,l)=>a+l.p*l.q,0), so=shipOpt(), ship=shipCost(so,total);
   const now=new Date(), num="TM-"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  const txt=[`Commande ${num} — La Table Mythique`,`Nom : ${buyer.name}`,`Courriel : ${buyer.email}`,`Livraison : ${so.label}`,
-    so.id!=="pickup"?`Adresse : ${buyer.addr.replace(/\n/g,", ")}`:null, buyer.note?`Note : ${buyer.note}`:null,"",
+  const txt=[L("Commande","Order")+` ${num} — La Table Mythique`,L("Nom : ","Name: ")+buyer.name,L("Courriel : ","Email: ")+buyer.email,L("Livraison : ","Shipping: ")+L(so.label,so.en||so.label),
+    so.id!=="pickup"?`${L("Adresse : ","Address: ")}${buyer.addr.replace(/\n/g,", ")}`:null, buyer.note?`Note : ${buyer.note}`:null,"",
     ...lines.map(l=>`${l.q} × ${l.c.name} [${l.c.set} #${l.c.num}] ${l.c.cond}${l.c.foil?" foil":""}${l.c.lang&&l.c.lang!=="EN"?" "+l.c.lang:""} — ${money(l.p*l.q)}`),"",
-    `Sous-total : ${money(total)}`,`Livraison : ${money(ship)}`,`Total avant taxes : ${money(total+ship)}`].filter(x=>x!==null).join("\n");
-  const mail=SHOP.email?`mailto:${SHOP.email}?subject=${encodeURIComponent("Commande "+num)}&body=${encodeURIComponent(txt)}`:"";
+    L("Sous-total : ","Subtotal: ")+money(total),L("Livraison : ","Shipping: ")+money(ship),L("Total avant taxes : ","Total before tax: ")+money(total+ship)].filter(x=>x!==null).join("\n");
+  const mail=SHOP.email?`mailto:${SHOP.email}?subject=${encodeURIComponent(L("Commande ","Order ")+num)}&body=${encodeURIComponent(txt)}`:"";
   $("#drawerTitle").textContent="Dernière étape";
   $("#drawerBody").innerHTML=`<p style="font-size:15px">Ta commande <b>${num}</b> est prête. Envoie-la-nous :</p>
     ${mail?`<a class="big" style="display:block;text-align:center;text-decoration:none" href="${mail}" id="sendMail">📧 Envoyer par courriel</a>`:""}
@@ -738,7 +743,7 @@ function finishOrder(){
     <div class="ordbox">${escA(txt)}</div>
     <button class="ghost" id="doneOrd">J'ai envoyé ma commande — vider le panier</button>`;
   $("#drawerFoot").innerHTML="";
-  $("#copyOrd").onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Commande copiée ✨"); }catch(e){ prompt("Copie ta commande :",txt); } };
+  $("#copyOrd").onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Commande copiée ✨"); }catch(e){ prompt(L("Copie ta commande :","Copy your order:"),txt); } };
   $("#doneOrd").onclick=()=>{ cart={}; save("mb_cart",cart); render(); closeAll(); toast("Merci! On te répond très vite 🙏"); };
 }
 
@@ -1052,7 +1057,7 @@ $("#q").oninput=e=>setQuery(e.target.value,"#q2");
 function afterLoad(){
   const inStock=inventory.filter(c=>c.qty>0), n=inStock.reduce((a,c)=>a+c.qty,0), nw=NEW_N=inStock.filter(isNew).length;
   $("#heroNew").style.display=nw?"":"none"; renderFilters(); render();
-  $("#heroStat").textContent=`${n.toLocaleString("fr-CA")} cartes en stock${nw?` · ${nw} nouveautés récentes`:""}`;
+  $("#heroStat").textContent=`${n.toLocaleString(LOC)} cartes en stock${nw?` · ${nw} nouveautés récentes`:""}`;
   const fs=SHOP.ship.map(s=>`${s.label} : ${s.desc.toLowerCase()}`).join(". ");
   $("#faqShip").textContent=fs+". Expédié du Québec, payé en dollars canadiens, sans frais de douane.";
   const links=[SHOP.email&&`<a href="mailto:${SHOP.email}">${SHOP.email}</a>`,SHOP.instagram&&`<a href="https://instagram.com/${SHOP.instagram}" target="_blank" rel="noopener">Instagram @${SHOP.instagram}</a>`,SHOP.facebook&&`<a href="https://facebook.com/${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a>`].filter(Boolean);
