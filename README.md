@@ -38,8 +38,14 @@ Boutique en ligne de cartes à collectionner à l'unité, expédiées du Québec
 
 ## Prix
 
-Prix affiché = médiane des boutiques suivies (`tools/calculer_prix.py`); prix TCGplayer si la carte est en rupture partout.
-Cartes non comparées : la plus haute valeur entre ManaBox et TCGplayer. Arrondi à x,24 / x,49 / x,74 / x,99. Un prix manuel remplace ce calcul.
+Chaque matin vers 5 h 15 et après chaque ajout de cartes, `.github/workflows/prix-du-jour.yml` lance `tools/prix_du_jour.mjs` pour **toutes** les cartes (environ 40 minutes) :
+- prix = médiane des boutiques suivies (jusqu'à 11); prix TCGplayer si la carte est en rupture partout; arrondi à x,24 / x,49 / x,74 / x,99;
+- un prix manuel fixé dans `/gestion` n'est jamais remplacé;
+- un saut de plus de 60 % sur une carte de 10 $ et plus attend d'être confirmé le lendemain;
+- en cas de panne d'une source essentielle, rien n'est publié et les prix de la veille restent.
+
+Résumé du jour : `data/rapport-prix.json`. Détail des grandes boutiques : `data/releve-prix.json`.
+L'Imaginaire refuse la lecture automatique : son dernier prix relevé à la main sert pendant 30 jours.
 
 ## Hébergement (Vercel)
 

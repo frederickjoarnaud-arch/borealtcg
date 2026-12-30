@@ -51,6 +51,9 @@ try {
   etat[CK] = n; dit('Card Kingdom', n);
 } catch (e) { etat[CK] = 'indisponible : ' + e.message; }
 
+/* Les cinq sites sont chez Shopify, qui compte les demandes ensemble : rythme commun, longue pause au premier refus */
+let pasB = 550, libreB = 0; const rythmeB = async () => { const t = Math.max(Date.now(), libreB); libreB = t + pasB; await nap(t - Date.now()); };
+const lentB = () => { if (Date.now() + 5000 > libreB) { libreB = Date.now() + 60000; pasB = Math.min(1500, pasB * 1.2); dit('grandes boutiques : pause, pas', pasB | 0); } };
 const BOUT = [['f2f', 'Face to Face', 'facetofacegames.com'], ['401', '401 Games', 'store.401games.ca'], ['wt', "Wizard's Tower", 'wizardtower.com'], ['hg', 'Hairy Tarantula', 'hairyt.com'], ['hg', 'Game Knight', 'gameknight.ca']];
 const cheres = T.filter(c => Math.max(c.mb || 0, c.ref || 0) >= 9.75 || Object.keys(brut.cartes[c.k] || {}).length);
 /* ---------- Snapcaster : toutes les cartes ---------- */
@@ -81,7 +84,7 @@ etat.Snapcaster = Object.values(stock).filter(h => Object.keys(h).length).length
 
 /* ---------- Grandes boutiques, lecture directe : cartes d'environ 10 $ et plus ---------- */
 async function lireGrandes() { return Promise.all(BOUT.map(async ([mode, nom, dom]) => {
-  const B = 'https://' + dom, H = { headers: { Cookie: 'localization=CA; cart_currency=CAD' } }, g = async u => { await nap(350); return api(B + u, H); };
+  const B = 'https://' + dom, H = { headers: { Cookie: 'localization=CA; cart_currency=CAD' } }, g = async u => { await rythmeB(); return api(B + u, { ...H, lent: lentB }, 5); };
   let err = 0, n = 0, faits = 0;
   try {
     if ((await g('/cart.js')).currency !== 'CAD') throw new Error('prix pas en dollars canadiens');
