@@ -1,342 +1,342 @@
 {
  "date": "2026-12-29",
- "duree_s": 2331,
+ "duree_s": 2326,
  "taux_usd_cad": 1.4394,
  "cartes": 3864,
- "prix_boutiques": 3851,
- "prix_tcgplayer": 13,
- "prix_changes": 155,
- "valeurs_reprises": 1339,
+ "prix_boutiques": 3850,
+ "prix_tcgplayer": 14,
+ "prix_changes": 76,
+ "valeurs_reprises": 356,
  "sources": {
   "Card Kingdom (≈ $ CA)": 3858,
-  "401 Games": "indisponible : 26 erreurs (HTTP 429)",
-  "Wizard's Tower": "indisponible : 26 erreurs (HTTP 429)",
-  "Face to Face": "indisponible : 26 erreurs (HTTP 429)",
-  "Hairy Tarantula": "indisponible : 26 erreurs (HTTP 429)",
-  "Game Knight": "indisponible : 26 erreurs (HTTP 429)",
+  "Face to Face": 304,
+  "Wizard's Tower": 292,
+  "Game Knight": 141,
+  "Hairy Tarantula": 94,
+  "401 Games": 238,
   "Snapcaster": 3787
  },
  "a_confirmer_demain": [],
  "plus_gros_changements": [
   [
-   "Kastral, the Windcrested",
-   "BLB",
-   "350",
-   "foil",
-   192.74,
-   162.99
+   "The One Ring",
+   "LTR",
+   "246",
+   "",
+   187.49,
+   215.99
   ],
   [
-   "Mossborn Hydra",
-   "FDN",
-   "399",
-   "foil",
-   152.74,
-   127.24
-  ],
-  [
-   "Y'shtola, Night's Blessed",
+   "Tifa, Martial Artist",
    "FIC",
-   "207",
-   "",
-   288.24,
-   313.49
-  ],
-  [
-   "Lumra, Bellow of the Woods",
-   "BLB",
-   "342",
-   "",
-   98.99,
-   114.49
-  ],
-  [
-   "Primeval Titan",
-   "FCA",
-   "48",
+   "206",
    "foil",
-   35.74,
-   47.49
+   89.99,
+   79.99
   ],
   [
-   "Legolas's Quick Reflexes",
-   "LTC",
-   "493",
-   "",
-   99.99,
-   88.99
-  ],
-  [
-   "Esika, God of the Tree",
-   "KHM",
-   "314",
+   "Windswept Heath",
+   "MH3",
+   "440",
    "foil",
-   39.99,
-   50.49
-  ],
-  [
-   "Ojer Axonil, Deepest Might",
-   "LCI",
-   "317",
-   "",
-   44.99,
-   54.99
-  ],
-  [
-   "Luxury Suite",
-   "CLB",
-   "602",
-   "foil",
-   29.99,
-   38.74
-  ],
-  [
-   "Force of Negation",
-   "TLE",
-   "13",
-   "foil",
-   111.49,
-   119.99
-  ],
-  [
-   "Karlach, Fury of Avernus",
-   "CLB",
-   "507",
-   "foil",
-   22.49,
-   29.74
-  ],
-  [
-   "Smaug the Magnificent",
-   "HOB",
-   "110",
-   "",
-   33.24,
-   39.99
-  ],
-  [
-   "Roaming Throne",
-   "LCI",
-   "258",
-   "",
-   87.24,
-   93.74
+   169.99,
+   179.99
   ],
   [
    "Displacer Kitten",
    "CLB",
    "63",
    "foil",
-   76.99,
-   83.49
+   83.49,
+   76.99
   ],
   [
-   "Misty Rainforest",
-   "SPG",
-   "116",
+   "Flooded Strand",
+   "MH3",
+   "464",
    "foil",
-   888.99,
-   895.49
+   64.99,
+   58.49
   ],
   [
-   "The Theorist, Jace Beleren",
-   "FRA",
-   "405",
-   "foil",
-   89.24,
-   95.49
-  ],
-  [
-   "The Theorist, Jace Beleren",
-   "FRA",
-   "363",
-   "",
-   66.24,
-   72.49
-  ],
-  [
-   "Spellseeker",
-   "CMM",
-   "495",
-   "foil",
-   53.49,
-   47.49
-  ],
-  [
-   "Swords to Plowshares",
-   "STA",
-   "73",
-   "foil",
-   84.99,
-   79.24
-  ],
-  [
-   "Y'shtola Rhul",
+   "Summon: Leviathan",
    "FIN",
-   "577",
+   "361",
    "foil",
-   87.49,
-   92.99
+   37.99,
+   43.99
   ],
   [
-   "Yorion, Sky Nomad",
-   "MUL",
-   "194",
+   "Luxury Suite",
+   "CLB",
+   "602",
    "foil",
-   67.49,
-   72.99
+   38.74,
+   32.99
   ],
   [
-   "Ledger Shredder",
-   "SPG",
-   "55",
-   "foil",
-   87.49,
-   92.99
-  ],
-  [
-   "Griselbrand",
-   "INR",
-   "485",
+   "Barrowgoyf",
+   "M3C",
+   "50",
    "",
-   169.49,
-   174.99
+   35.99,
+   30.49
   ],
   [
    "Bloodstained Mire",
    "MH3",
-   "352",
+   "463",
    "",
-   64.99,
-   59.99
-  ],
-  [
-   "Ajani, Nacatl Pariah",
-   "MH3",
-   "442",
-   "foil",
-   49.99,
-   54.74
-  ],
-  [
-   "Vren, the Relentless",
-   "BLB",
-   "354",
-   "foil",
-   430.49,
-   425.99
-  ],
-  [
-   "Ashnod's Altar",
-   "BRR",
-   "4",
-   "",
-   25.99,
-   29.99
-  ],
-  [
-   "Halvar, God of Battle",
-   "KHM",
-   "299",
-   "foil",
-   54.74,
-   58.49
-  ],
-  [
-   "Tamiyo, Inquisitive Student",
-   "MH3",
-   "443",
-   "",
-   39.99,
-   43.74
-  ],
-  [
-   "Thoughtcast",
-   "SPG",
-   "95",
-   "foil",
-   144.99,
-   141.24
-  ],
-  [
-   "Clement, the Worrywort",
-   "BLB",
-   "347",
-   "foil",
-   158.74,
-   162.24
-  ],
-  [
-   "Underrealm Lich",
-   "PGRN",
-   "211s",
-   "foil",
-   26.49,
-   29.99
-  ],
-  [
-   "Smothering Tithe",
-   "2X2",
-   "31",
-   "",
-   93.49,
-   96.99
-  ],
-  [
-   "Parallel Lives",
-   "WOT",
-   "58",
-   "",
-   56.74,
-   59.99
+   38.99,
+   44.49
   ],
   [
    "Avacyn, Angel of Hope",
    "INR",
    "482",
    "",
-   98.99,
-   101.99
-  ],
-  [
-   "Concordant Crossroads",
-   "2X2",
-   "367",
-   "foil",
-   102.24,
-   99.49
+   101.99,
+   107.24
   ],
   [
    "Ancient Tomb",
    "EOS",
    "46",
    "",
-   278.99,
-   281.74
+   281.74,
+   286.74
   ],
   [
-   "Spinner of Souls",
-   "FDN",
-   "402",
+   "Walking Ballista",
+   "PIP",
+   "352",
+   "",
+   40.49,
+   35.99
+  ],
+  [
+   "Smaug the Magnificent",
+   "HOB",
+   "110",
    "foil",
-   26.49,
-   23.99
+   35.99,
+   39.99
+  ],
+  [
+   "Smaug the Magnificent",
+   "HOB",
+   "110",
+   "",
+   39.99,
+   36.49
+  ],
+  [
+   "Smothering Tithe",
+   "2X2",
+   "31",
+   "",
+   96.99,
+   100.24
   ],
   [
    "Delighted Halfling",
    "LTR",
    "158",
    "",
+   37.99,
+   40.99
+  ],
+  [
+   "Sapphire Medallion",
+   "MH3",
+   "349",
+   "foil",
+   51.49,
+   54.24
+  ],
+  [
+   "Ojer Axonil, Deepest Might",
+   "LCI",
+   "317",
+   "",
+   54.99,
+   57.74
+  ],
+  [
+   "The Wind Crystal",
+   "FIN",
+   "330",
+   "foil",
    35.49,
    37.99
   ],
   [
-   "The One Ring",
-   "LTR",
-   "246",
+   "Lightning, Army of One",
+   "FIN",
+   "320",
+   "foil",
+   122.49,
+   124.99
+  ],
+  [
+   "The Theorist, Jace Beleren",
+   "FRA",
+   "405",
+   "foil",
+   95.49,
+   92.99
+  ],
+  [
+   "Fierce Guardianship",
+   "CMM",
+   "694",
+   "foil",
+   249.99,
+   247.49
+  ],
+  [
+   "Necropotence",
+   "WOT",
+   "31",
+   "foil",
+   94.99,
+   97.49
+  ],
+  [
+   "Vivi Ornitier",
+   "FIN",
+   "514",
    "",
-   184.99,
-   187.49
+   90.74,
+   88.24
+  ],
+  [
+   "The Theorist, Jace Beleren",
+   "FRA",
+   "363",
+   "",
+   72.49,
+   74.49
+  ],
+  [
+   "Oath of Druids",
+   "EXO",
+   "115",
+   "",
+   53.99,
+   51.99
+  ],
+  [
+   "Atraxa, Grand Unifier",
+   "ONE",
+   "316",
+   "",
+   36.99,
+   34.99
+  ],
+  [
+   "Roaming Throne",
+   "LCI",
+   "258",
+   "",
+   93.74,
+   91.99
+  ],
+  [
+   "Mr. Spock, Science Officer",
+   "TRK",
+   "411",
+   "",
+   52.99,
+   54.74
+  ],
+  [
+   "Urza's Saga",
+   "MH2",
+   "259",
+   "",
+   66.99,
+   65.24
+  ],
+  [
+   "Thassa's Oracle",
+   "MB2",
+   "175",
+   "",
+   36.24,
+   37.99
+  ],
+  [
+   "Archmage of Echoes",
+   "WOC",
+   "9",
+   "",
+   21.99,
+   20.49
+  ],
+  [
+   "Terra, Magical Adept",
+   "FIN",
+   "323",
+   "",
+   58.99,
+   60.49
+  ],
+  [
+   "Portal to Phyrexia",
+   "BRO",
+   "240",
+   "foil",
+   90.99,
+   89.74
+  ],
+  [
+   "Clarion Conqueror",
+   "TDM",
+   "400",
+   "foil",
+   36.74,
+   37.99
+  ],
+  [
+   "Consecrated Sphinx",
+   "2X2",
+   "43",
+   "",
+   57.49,
+   58.74
+  ],
+  [
+   "Starscream, Power Hungry",
+   "BOT",
+   "20",
+   "",
+   42.99,
+   41.74
+  ],
+  [
+   "Tezzeret, Cruel Captain",
+   "EOE",
+   "2",
+   "",
+   42.99,
+   44.24
+  ],
+  [
+   "Jadzia Dax, Living Legacy",
+   "TRK",
+   "204",
+   "foil",
+   33.49,
+   34.49
+  ],
+  [
+   "Ashnod's Altar",
+   "BRR",
+   "4",
+   "",
+   29.99,
+   30.99
   ]
  ]
 }
