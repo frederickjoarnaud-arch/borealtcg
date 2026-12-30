@@ -93,11 +93,11 @@ async function lireGrandes() { return Promise.all(BOUT.map(async ([mode, nom, do
         const nN = norm(c.n), sN = norm(c.sn), pad = c.num.padStart(4, '0'); let hit = null;
         for (const q of (mode === '401' || mode === 'wt' ? [c.n + ' ' + c.set, c.n] : [c.n + ' ' + c.sn, c.n])) {
           const ps = ((await g('/search/suggest.json?q=' + encodeURIComponent(q) + '&resources[type]=product&resources[limit]=10')).resources.results.products || []).filter(p => norm(p.title).startsWith(nN)); let cand;
-          if (mode === 'f2f') cand = ps.filter(p => p.title.includes('[' + c.num + ']') && (c.f ? /\[Foil\]/ : /\[Non-Foil\]/).test(p.title));
+          if (mode === 'f2f') cand = ps.filter(p => p.title.includes('[' + c.num + ']') && /\[Non-Foil\]/.test(p.title) !== c.f);
           else {
-            const base = ps.filter(p => mode === 'hg' ? (m => m && norm(m[1]) === sN)(p.title.match(/\[([^\]]+)\]\s*$/)) : p.title.includes('(' + c.set + ')') && (mode === 'wt' ? /- Foil\s*$/ : /\(Foil\)/).test(p.title) === c.f);
+            const base = ps.filter(p => mode === 'hg' ? (m => m && norm(m[1]) === sN)(p.title.match(/\[([^\]]+)\]\s*$/)) : p.title.includes('(' + c.set + ')') && (mode === 'wt' ? /- [^-]*Foil\s*$/ : /Foil\)/).test(p.title) === c.f);
             cand = mode === '401' ? base : base.filter(p => p.title.includes('(' + pad + ')'));
-            if (!cand.length && !c.isVar) cand = base.filter(p => !/\(\d{4}\)/.test(p.title) && !/Showcase|Borderless|Extended|Etched|Retro|Promo|Prerelease|Serialized|Art Card|Display/i.test(p.title));
+            if (!cand.length && !c.isVar) cand = base.filter(p => !/\(\d{4}\)/.test(p.title) && !/Showcase|Borderless|Extended|Surge|Etched|Retro|Promo|Prerelease|Serialized|Art Card|Display/i.test(p.title));
           }
           for (const p of cand) {
             if (mode === 'f2f') { hit = [+p.price_max, !!p.available]; break; }
