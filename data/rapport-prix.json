@@ -1,0 +1,342 @@
+{
+ "date": "2026-12-29",
+ "duree_s": 2331,
+ "taux_usd_cad": 1.4394,
+ "cartes": 3864,
+ "prix_boutiques": 3851,
+ "prix_tcgplayer": 13,
+ "prix_changes": 155,
+ "valeurs_reprises": 1339,
+ "sources": {
+  "Card Kingdom (≈ $ CA)": 3858,
+  "401 Games": "indisponible : 26 erreurs (HTTP 429)",
+  "Wizard's Tower": "indisponible : 26 erreurs (HTTP 429)",
+  "Face to Face": "indisponible : 26 erreurs (HTTP 429)",
+  "Hairy Tarantula": "indisponible : 26 erreurs (HTTP 429)",
+  "Game Knight": "indisponible : 26 erreurs (HTTP 429)",
+  "Snapcaster": 3787
+ },
+ "a_confirmer_demain": [],
+ "plus_gros_changements": [
+  [
+   "Kastral, the Windcrested",
+   "BLB",
+   "350",
+   "foil",
+   192.74,
+   162.99
+  ],
+  [
+   "Mossborn Hydra",
+   "FDN",
+   "399",
+   "foil",
+   152.74,
+   127.24
+  ],
+  [
+   "Y'shtola, Night's Blessed",
+   "FIC",
+   "207",
+   "",
+   288.24,
+   313.49
+  ],
+  [
+   "Lumra, Bellow of the Woods",
+   "BLB",
+   "342",
+   "",
+   98.99,
+   114.49
+  ],
+  [
+   "Primeval Titan",
+   "FCA",
+   "48",
+   "foil",
+   35.74,
+   47.49
+  ],
+  [
+   "Legolas's Quick Reflexes",
+   "LTC",
+   "493",
+   "",
+   99.99,
+   88.99
+  ],
+  [
+   "Esika, God of the Tree",
+   "KHM",
+   "314",
+   "foil",
+   39.99,
+   50.49
+  ],
+  [
+   "Ojer Axonil, Deepest Might",
+   "LCI",
+   "317",
+   "",
+   44.99,
+   54.99
+  ],
+  [
+   "Luxury Suite",
+   "CLB",
+   "602",
+   "foil",
+   29.99,
+   38.74
+  ],
+  [
+   "Force of Negation",
+   "TLE",
+   "13",
+   "foil",
+   111.49,
+   119.99
+  ],
+  [
+   "Karlach, Fury of Avernus",
+   "CLB",
+   "507",
+   "foil",
+   22.49,
+   29.74
+  ],
+  [
+   "Smaug the Magnificent",
+   "HOB",
+   "110",
+   "",
+   33.24,
+   39.99
+  ],
+  [
+   "Roaming Throne",
+   "LCI",
+   "258",
+   "",
+   87.24,
+   93.74
+  ],
+  [
+   "Displacer Kitten",
+   "CLB",
+   "63",
+   "foil",
+   76.99,
+   83.49
+  ],
+  [
+   "Misty Rainforest",
+   "SPG",
+   "116",
+   "foil",
+   888.99,
+   895.49
+  ],
+  [
+   "The Theorist, Jace Beleren",
+   "FRA",
+   "405",
+   "foil",
+   89.24,
+   95.49
+  ],
+  [
+   "The Theorist, Jace Beleren",
+   "FRA",
+   "363",
+   "",
+   66.24,
+   72.49
+  ],
+  [
+   "Spellseeker",
+   "CMM",
+   "495",
+   "foil",
+   53.49,
+   47.49
+  ],
+  [
+   "Swords to Plowshares",
+   "STA",
+   "73",
+   "foil",
+   84.99,
+   79.24
+  ],
+  [
+   "Y'shtola Rhul",
+   "FIN",
+   "577",
+   "foil",
+   87.49,
+   92.99
+  ],
+  [
+   "Yorion, Sky Nomad",
+   "MUL",
+   "194",
+   "foil",
+   67.49,
+   72.99
+  ],
+  [
+   "Ledger Shredder",
+   "SPG",
+   "55",
+   "foil",
+   87.49,
+   92.99
+  ],
+  [
+   "Griselbrand",
+   "INR",
+   "485",
+   "",
+   169.49,
+   174.99
+  ],
+  [
+   "Bloodstained Mire",
+   "MH3",
+   "352",
+   "",
+   64.99,
+   59.99
+  ],
+  [
+   "Ajani, Nacatl Pariah",
+   "MH3",
+   "442",
+   "foil",
+   49.99,
+   54.74
+  ],
+  [
+   "Vren, the Relentless",
+   "BLB",
+   "354",
+   "foil",
+   430.49,
+   425.99
+  ],
+  [
+   "Ashnod's Altar",
+   "BRR",
+   "4",
+   "",
+   25.99,
+   29.99
+  ],
+  [
+   "Halvar, God of Battle",
+   "KHM",
+   "299",
+   "foil",
+   54.74,
+   58.49
+  ],
+  [
+   "Tamiyo, Inquisitive Student",
+   "MH3",
+   "443",
+   "",
+   39.99,
+   43.74
+  ],
+  [
+   "Thoughtcast",
+   "SPG",
+   "95",
+   "foil",
+   144.99,
+   141.24
+  ],
+  [
+   "Clement, the Worrywort",
+   "BLB",
+   "347",
+   "foil",
+   158.74,
+   162.24
+  ],
+  [
+   "Underrealm Lich",
+   "PGRN",
+   "211s",
+   "foil",
+   26.49,
+   29.99
+  ],
+  [
+   "Smothering Tithe",
+   "2X2",
+   "31",
+   "",
+   93.49,
+   96.99
+  ],
+  [
+   "Parallel Lives",
+   "WOT",
+   "58",
+   "",
+   56.74,
+   59.99
+  ],
+  [
+   "Avacyn, Angel of Hope",
+   "INR",
+   "482",
+   "",
+   98.99,
+   101.99
+  ],
+  [
+   "Concordant Crossroads",
+   "2X2",
+   "367",
+   "foil",
+   102.24,
+   99.49
+  ],
+  [
+   "Ancient Tomb",
+   "EOS",
+   "46",
+   "",
+   278.99,
+   281.74
+  ],
+  [
+   "Spinner of Souls",
+   "FDN",
+   "402",
+   "foil",
+   26.49,
+   23.99
+  ],
+  [
+   "Delighted Halfling",
+   "LTR",
+   "158",
+   "",
+   35.49,
+   37.99
+  ],
+  [
+   "The One Ring",
+   "LTR",
+   "246",
+   "",
+   184.99,
+   187.49
+  ]
+ ]
+}
