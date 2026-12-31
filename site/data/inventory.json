@@ -27101,7 +27101,7 @@
 "usd": 80.29,
 "usd_foil": 108.84,
 "type": "Instant",
-"qty": 1,
+"qty": 0,
 "foil": true,
 "cond": "NM",
 "lang": "EN",
@@ -87317,6 +87317,28 @@
 "cond": "NM",
 "lang": "EN",
 "mb": 1.0,
+"added": "2026-12-31"
+},
+{
+"key": "9a0d62ce-8fd3-4465-b3aa-5d5052df30dcfNM",
+"name": "The Arkenstone // Seek the Heart",
+"setName": "The Hobbit",
+"set": "HOB",
+"num": "283",
+"rarity": "mythic",
+"colors": [
+"W"
+],
+"img": "img/9a0d62ce-8fd3-4465-b3aa-5d5052df30dc.jpg",
+"imgL": "img/9a0d62ce-8fd3-4465-b3aa-5d5052df30dc.jpg",
+"usd": null,
+"usd_foil": 133.76,
+"type": "Legendary Artifact // Sorcery — Adventure",
+"qty": 1,
+"foil": true,
+"cond": "NM",
+"lang": "EN",
+"mb": 238.99,
 "added": "2026-12-31"
 }
 ]
