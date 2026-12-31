@@ -13,6 +13,18 @@ UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 CM = {'near_mint': 'NM', 'lightly_played': 'LP', 'moderately_played': 'MP', 'heavily_played': 'HP', 'damaged': 'DMG'}
 RATE = 1.38
 
+def lire(req, essais=7):
+    """Lit une page de Scryfall; attend et recommence si le service est occupé (429) ou en panne passagère."""
+    for n in range(1, essais + 1):
+        try:
+            return urllib.request.urlopen(req, timeout=60).read()
+        except urllib.error.HTTPError as e:
+            if n == essais or (e.code != 429 and e.code < 500): raise
+            time.sleep(max(15 * n, int(e.headers.get('Retry-After') or 0)))
+        except (urllib.error.URLError, TimeoutError):
+            if n == essais: raise
+            time.sleep(5 * n)
+
 def parse(path):
     rows = []
     for ln in open(path, encoding='utf-8-sig').read().splitlines()[1:]:
@@ -58,8 +70,8 @@ def main():
         body = json.dumps({"identifiers": [{"id": x} for x in ids[i:i+75]]}).encode()
         req = urllib.request.Request("https://api.scryfall.com/cards/collection", data=body,
               headers={"Content-Type": "application/json", "User-Agent": "ManaBoreal/0.1", "Accept": "application/json"})
-        for c in json.load(urllib.request.urlopen(req, timeout=60))["data"]: cards[c["id"]] = c
-        time.sleep(0.15)
+        for c in json.loads(lire(req))["data"]: cards[c["id"]] = c
+        time.sleep(0.6)
     os.makedirs(os.path.join(SITE, 'img'), exist_ok=True)
     inv = []
     for r in rows:
@@ -68,7 +80,7 @@ def main():
         iu = c.get("image_uris") or (c.get("card_faces") or [{}])[0].get("image_uris") or {}
         p = os.path.join(SITE, 'img', c['id'] + '.jpg')
         if not os.path.exists(p) and iu.get('normal'):
-            data = urllib.request.urlopen(urllib.request.Request(iu['normal'], headers={"User-Agent": "ManaBoreal/0.1"}), timeout=60).read()
+            data = lire(urllib.request.Request(iu['normal'], headers={"User-Agent": "ManaBoreal/0.1"}))
             open(p, 'wb').write(data)
             im = Image.open(p).convert('RGB')
             if im.width > 420: im = im.resize((420, round(im.height * 420 / im.width)), Image.LANCZOS)

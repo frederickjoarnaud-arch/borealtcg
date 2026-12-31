@@ -38,4 +38,4 @@ jobs:
           git add -A site data incoming
           git diff --cached --quiet && exit 0
           git commit -q -F /tmp/msg
-          git push
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
