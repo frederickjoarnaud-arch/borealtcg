@@ -1,342 +1,342 @@
 {
  "date": "2026-12-31",
- "duree_s": 2390,
- "taux_usd_cad": 1.4426,
+ "duree_s": 2401,
+ "taux_usd_cad": 1.4434,
  "cartes": 3958,
  "prix_boutiques": 3943,
  "prix_tcgplayer": 15,
- "prix_changes": 72,
- "valeurs_reprises": 355,
+ "prix_changes": 197,
+ "valeurs_reprises": 354,
  "sources": {
   "Card Kingdom (≈ $ CA)": 3952,
   "Face to Face": 345,
   "Wizard's Tower": 333,
-  "Game Knight": 149,
-  "Hairy Tarantula": 102,
+  "Game Knight": 151,
+  "Hairy Tarantula": 103,
   "401 Games": 269,
   "Snapcaster": 3878
  },
  "a_confirmer_demain": [],
  "plus_gros_changements": [
   [
-   "The One Ring",
-   "LTR",
-   "246",
-   "",
-   216.49,
-   192.49
-  ],
-  [
-   "Exploration Broodship",
-   "EOC",
-   "34",
-   "",
-   11.49,
-   13.74
-  ],
-  [
    "The Theorist, Jace Beleren",
    "FRA",
-   "363",
-   "",
-   72.49,
-   74.49
-  ],
-  [
-   "G'raha Tia, Scion Reborn",
-   "FIC",
-   "203",
-   "",
-   19.99,
-   21.74
-  ],
-  [
-   "Aerith Gainsborough",
-   "FIN",
-   "4",
+   "405",
    "foil",
-   9.99,
-   10.99
+   92.99,
+   98.99
   ],
   [
-   "Three Tree City",
-   "BLB",
-   "260",
-   "",
-   49.49,
-   48.49
+   "Sapphire Medallion",
+   "MH3",
+   "349",
+   "foil",
+   48.99,
+   54.24
   ],
   [
-   "Thousand-Year Elixir",
-   "LRW",
-   "263",
+   "Genji Glove",
+   "FIN",
+   "258",
    "",
-   35.99,
+   19.74,
+   23.49
+  ],
+  [
+   "Amulet of Vigor",
+   "LCC",
+   "103",
+   "",
+   115.99,
+   118.99
+  ],
+  [
+   "Ashnod's Altar",
+   "BRR",
+   "4",
+   "",
+   29.99,
+   27.24
+  ],
+  [
+   "Necropotence",
+   "WOT",
+   "31",
+   "foil",
+   94.99,
+   97.49
+  ],
+  [
+   "The Wind Crystal",
+   "FIN",
+   "330",
+   "foil",
+   38.24,
+   35.99
+  ],
+  [
+   "Gisa's Favorite Shovel",
+   "SLX",
+   "19",
+   "",
+   36.99,
    34.99
   ],
   [
-   "Land Tax",
-   "WOT",
-   "9",
-   "",
-   32.99,
-   33.74
-  ],
-  [
-   "Wesley Crusher, Starfleet Cadet",
-   "TRK",
-   "508",
-   "foil",
-   14.99,
-   15.74
-  ],
-  [
-   "Aurelia, the Warleader",
-   "MUL",
-   "35",
-   "",
-   13.24,
-   13.99
-  ],
-  [
-   "Authority of the Consuls",
-   "PLST",
-   "KLD-5",
+   "Spiteful Banditry",
+   "LTR",
+   "439",
    "",
    11.24,
-   11.99
-  ],
-  [
-   "Y'shtola, Night's Blessed",
-   "FIC",
-   "207",
-   "",
-   301.24,
-   300.74
-  ],
-  [
-   "Grab the Prize",
-   "DSK",
-   "138",
-   "foil",
-   9.49,
-   9.99
+   12.99
   ],
   [
    "The Water Crystal",
    "FIN",
    "85",
    "",
-   6.99,
-   7.49
+   7.49,
+   8.99
   ],
   [
-   "Archmage of Echoes",
-   "WOC",
-   "9",
+   "Griselbrand",
+   "INR",
+   "485",
    "",
-   21.24,
-   20.74
+   171.49,
+   172.99
+  ],
+  [
+   "Laboratory Maniac",
+   "FCA",
+   "30",
+   "foil",
+   2.74,
+   3.99
+  ],
+  [
+   "Goldvein Hydra",
+   "OTJ",
+   "167",
+   "",
+   6.49,
+   7.74
+  ],
+  [
+   "Mithril Coat",
+   "LTR",
+   "245",
+   "",
+   37.99,
+   39.24
+  ],
+  [
+   "Summon: Leviathan",
+   "FIN",
+   "361",
+   "foil",
+   38.99,
+   37.99
+  ],
+  [
+   "Jumbo Cactuar",
+   "FIN",
+   "343",
+   "",
+   13.99,
+   12.99
+  ],
+  [
+   "The One Ring",
+   "LTR",
+   "246",
+   "",
+   192.49,
+   193.49
+  ],
+  [
+   "Riptide Gearhulk",
+   "DFT",
+   "353",
+   "",
+   7.99,
+   8.99
+  ],
+  [
+   "Ojer Taq, Deepest Foundation",
+   "LCI",
+   "26",
+   "",
+   68.74,
+   67.74
+  ],
+  [
+   "Arasta of the Endless Web",
+   "MAR",
+   "32",
+   "",
+   6.49,
+   5.74
+  ],
+  [
+   "Simulacrum Shaper",
+   "FRA",
+   "113",
+   "foil",
+   3.99,
+   4.74
+  ],
+  [
+   "Akroma's Memorial",
+   "TSR",
+   "262",
+   "",
+   52.24,
+   51.49
+  ],
+  [
+   "Arid Mesa",
+   "MH2",
+   "244",
+   "",
+   52.74,
+   53.49
+  ],
+  [
+   "Jaheira, Friend of the Forest",
+   "CLB",
+   "237",
+   "",
+   9.49,
+   10.24
+  ],
+  [
+   "Ocelot Pride",
+   "MH3",
+   "38",
+   "",
+   86.74,
+   87.49
+  ],
+  [
+   "Adeline, Resplendent Cathar",
+   "FCA",
+   "1",
+   "",
+   12.74,
+   12.24
+  ],
+  [
+   "Call of the Ring",
+   "LTR",
+   "79",
+   "",
+   4.49,
+   4.99
+  ],
+  [
+   "Mutagen Man, Living Ooze",
+   "TMT",
+   "124",
+   "",
+   2.49,
+   2.99
+  ],
+  [
+   "Roaming Throne",
+   "LCI",
+   "344",
+   "",
+   92.99,
+   93.49
+  ],
+  [
+   "Bloodletter of Aclazotz",
+   "LCI",
+   "92",
+   "",
+   59.49,
+   58.99
+  ],
+  [
+   "Anim Pakal, Thousandth Moon",
+   "LCI",
+   "223",
+   "foil",
+   8.49,
+   7.99
+  ],
+  [
+   "Swiftfoot Boots",
+   "FDN",
+   "355",
+   "foil",
+   11.24,
+   11.74
+  ],
+  [
+   "Exsanguinate",
+   "SOM",
+   "61",
+   "",
+   2.49,
+   2.99
+  ],
+  [
+   "Artist's Talent",
+   "BLB",
+   "124",
+   "",
+   8.99,
+   8.49
+  ],
+  [
+   "Turbulent Wetlands",
+   "FRC",
+   "103",
+   "",
+   6.74,
+   6.24
+  ],
+  [
+   "Craterhoof Behemoth",
+   "INR",
+   "480",
+   "",
+   42.74,
+   43.24
+  ],
+  [
+   "Tezzeret, Cruel Captain",
+   "EOE",
+   "2",
+   "",
+   41.99,
+   42.49
+  ],
+  [
+   "Conjurer's Closet",
+   "INR",
+   "321",
+   "",
+   12.24,
+   12.74
+  ],
+  [
+   "Ledger Shredder",
+   "SPG",
+   "55",
+   "",
+   31.49,
+   30.99
   ],
   [
    "Avacyn, Angel of Hope",
    "INR",
-   "482",
+   "477",
    "",
-   108.49,
-   108.99
-  ],
-  [
-   "Yavimaya, Cradle of Growth",
-   "MH2",
-   "261",
-   "",
-   25.99,
-   25.49
-  ],
-  [
-   "Evendo, Waking Haven",
-   "EOE",
-   "253",
-   "",
-   31.99,
-   32.24
-  ],
-  [
-   "Locke Cole",
-   "FIN",
-   "499",
-   "",
-   2.49,
-   2.24
-  ],
-  [
-   "Pongify",
-   "SOA",
-   "20",
-   "foil",
-   8.49,
-   8.74
-  ],
-  [
-   "Crystal Fragments",
-   "FIN",
-   "357",
-   "foil",
-   0.99,
-   1.24
-  ],
-  [
-   "Joshua, Phoenix's Dominant",
-   "FIN",
-   "229",
-   "",
-   2.49,
-   2.24
-  ],
-  [
-   "Long River's Pull",
-   "BLB",
-   "58",
-   "",
-   0.49,
-   0.74
-  ],
-  [
-   "Sunspine Lynx",
-   "BLB",
-   "155",
-   "",
-   3.24,
-   3.49
-  ],
-  [
-   "Timeline Culler",
-   "EOE",
-   "121",
-   "",
-   0.74,
-   0.49
-  ],
-  [
-   "Emissary Escort",
-   "EOE",
-   "399",
-   "foil",
-   0.74,
-   0.49
-  ],
-  [
-   "Structural Assault",
-   "SNC",
-   "427",
-   "",
-   0.49,
-   0.74
-  ],
-  [
-   "The Eternity Elevator",
-   "EOE",
-   "241",
-   "",
-   6.99,
-   6.74
-  ],
-  [
-   "Jadzia Dax, Living Legacy",
-   "TRK",
-   "204",
-   "foil",
-   34.49,
-   34.74
-  ],
-  [
-   "Geist of Saint Thalia",
-   "FRA",
-   "299",
-   "foil",
-   13.49,
-   13.24
-  ],
-  [
-   "Deadly Dispute",
-   "AFR",
-   "94",
-   "",
-   0.99,
-   0.74
-  ],
-  [
-   "Polukranos Reborn",
-   "MOM",
-   "300",
-   "foil",
-   1.49,
-   1.24
-  ],
-  [
-   "Yorion, Sky Nomad",
-   "MUL",
-   "194",
-   "foil",
-   74.24,
-   74.49
-  ],
-  [
-   "Mimeoplasm, Revered One",
-   "DFT",
-   "405",
-   "foil",
-   5.99,
-   5.74
-  ],
-  [
-   "Garruk's Uprising",
-   "WOT",
-   "53",
-   "",
-   1.24,
-   1.49
-  ],
-  [
-   "Overpowering Attack",
-   "ACR",
-   "37",
-   "",
-   2.74,
-   2.49
-  ],
-  [
-   "Mosswort Bridge",
-   "TRC",
-   "391",
-   "",
-   1.74,
-   1.99
-  ],
-  [
-   "Gilgamesh, Master-at-Arms",
-   "FIN",
-   "338",
-   "",
-   5.99,
-   6.24
-  ],
-  [
-   "Cauldron of Essence",
-   "SOS",
-   "179",
-   "",
-   5.74,
-   5.99
-  ],
-  [
-   "Owen Grady, Raptor Trainer",
-   "REX",
-   "16",
-   "",
-   9.49,
-   9.24
+   75.74,
+   76.24
   ]
  ]
 }
