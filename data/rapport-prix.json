@@ -1,342 +1,150 @@
 {
  "date": "2026-12-31",
- "duree_s": 2401,
+ "duree_s": 2432,
  "taux_usd_cad": 1.4434,
- "cartes": 3958,
- "prix_boutiques": 3943,
+ "cartes": 4040,
+ "prix_boutiques": 4025,
  "prix_tcgplayer": 15,
- "prix_changes": 197,
+ "prix_changes": 16,
  "valeurs_reprises": 354,
  "sources": {
-  "Card Kingdom (≈ $ CA)": 3952,
-  "Face to Face": 345,
-  "Wizard's Tower": 333,
-  "Game Knight": 151,
-  "Hairy Tarantula": 103,
-  "401 Games": 269,
-  "Snapcaster": 3878
+  "Card Kingdom (≈ $ CA)": 4034,
+  "Face to Face": 363,
+  "Wizard's Tower": 348,
+  "Game Knight": 162,
+  "Hairy Tarantula": 115,
+  "401 Games": 279,
+  "Snapcaster": 3958
  },
  "a_confirmer_demain": [],
  "plus_gros_changements": [
   [
-   "The Theorist, Jace Beleren",
-   "FRA",
-   "405",
-   "foil",
-   92.99,
-   98.99
-  ],
-  [
-   "Sapphire Medallion",
-   "MH3",
-   "349",
-   "foil",
-   48.99,
-   54.24
-  ],
-  [
-   "Genji Glove",
+   "Y'shtola Rhul",
    "FIN",
-   "258",
-   "",
-   19.74,
-   23.49
-  ],
-  [
-   "Amulet of Vigor",
-   "LCC",
-   "103",
-   "",
-   115.99,
-   118.99
-  ],
-  [
-   "Ashnod's Altar",
-   "BRR",
-   "4",
-   "",
-   29.99,
-   27.24
-  ],
-  [
-   "Necropotence",
-   "WOT",
-   "31",
+   "577",
    "foil",
-   94.99,
-   97.49
-  ],
-  [
-   "The Wind Crystal",
-   "FIN",
-   "330",
-   "foil",
-   38.24,
-   35.99
-  ],
-  [
-   "Gisa's Favorite Shovel",
-   "SLX",
-   "19",
-   "",
-   36.99,
-   34.99
-  ],
-  [
-   "Spiteful Banditry",
-   "LTR",
-   "439",
-   "",
-   11.24,
-   12.99
-  ],
-  [
-   "The Water Crystal",
-   "FIN",
-   "85",
-   "",
-   7.49,
-   8.99
-  ],
-  [
-   "Griselbrand",
-   "INR",
-   "485",
-   "",
-   171.49,
-   172.99
-  ],
-  [
-   "Laboratory Maniac",
-   "FCA",
-   "30",
-   "foil",
-   2.74,
-   3.99
-  ],
-  [
-   "Goldvein Hydra",
-   "OTJ",
-   "167",
-   "",
-   6.49,
-   7.74
+   86.74,
+   93.99
   ],
   [
    "Mithril Coat",
    "LTR",
-   "245",
+   "379",
    "",
-   37.99,
-   39.24
+   41.49,
+   48.24
   ],
   [
-   "Summon: Leviathan",
+   "Dark Ritual",
+   "TMC",
+   "131",
+   "foil",
+   11.74,
+   16.99
+  ],
+  [
+   "Thousand-Year Elixir",
+   "SPG",
+   "148",
+   "",
+   44.99,
+   47.24
+  ],
+  [
+   "Cid, Timeless Artificer",
    "FIN",
-   "361",
+   "412",
    "foil",
-   38.99,
-   37.99
-  ],
-  [
-   "Jumbo Cactuar",
-   "FIN",
-   "343",
-   "",
-   13.99,
-   12.99
-  ],
-  [
-   "The One Ring",
-   "LTR",
-   "246",
-   "",
-   192.49,
-   193.49
-  ],
-  [
-   "Riptide Gearhulk",
-   "DFT",
-   "353",
-   "",
-   7.99,
-   8.99
-  ],
-  [
-   "Ojer Taq, Deepest Foundation",
-   "LCI",
-   "26",
-   "",
-   68.74,
-   67.74
-  ],
-  [
-   "Arasta of the Endless Web",
-   "MAR",
-   "32",
-   "",
-   6.49,
-   5.74
-  ],
-  [
-   "Simulacrum Shaper",
-   "FRA",
-   "113",
-   "foil",
-   3.99,
-   4.74
-  ],
-  [
-   "Akroma's Memorial",
-   "TSR",
-   "262",
-   "",
-   52.24,
-   51.49
-  ],
-  [
-   "Arid Mesa",
-   "MH2",
-   "244",
-   "",
-   52.74,
-   53.49
-  ],
-  [
-   "Jaheira, Friend of the Forest",
-   "CLB",
-   "237",
-   "",
-   9.49,
-   10.24
-  ],
-  [
-   "Ocelot Pride",
-   "MH3",
-   "38",
-   "",
-   86.74,
-   87.49
-  ],
-  [
-   "Adeline, Resplendent Cathar",
-   "FCA",
-   "1",
-   "",
-   12.74,
-   12.24
-  ],
-  [
-   "Call of the Ring",
-   "LTR",
-   "79",
-   "",
-   4.49,
-   4.99
-  ],
-  [
-   "Mutagen Man, Living Ooze",
-   "TMT",
-   "124",
-   "",
-   2.49,
-   2.99
-  ],
-  [
-   "Roaming Throne",
-   "LCI",
-   "344",
-   "",
-   92.99,
-   93.49
-  ],
-  [
-   "Bloodletter of Aclazotz",
-   "LCI",
-   "92",
-   "",
-   59.49,
-   58.99
-  ],
-  [
-   "Anim Pakal, Thousandth Moon",
-   "LCI",
-   "223",
-   "foil",
-   8.49,
-   7.99
-  ],
-  [
-   "Swiftfoot Boots",
-   "FDN",
-   "355",
-   "foil",
-   11.24,
-   11.74
-  ],
-  [
-   "Exsanguinate",
-   "SOM",
-   "61",
-   "",
-   2.49,
-   2.99
-  ],
-  [
-   "Artist's Talent",
-   "BLB",
-   "124",
-   "",
-   8.99,
-   8.49
+   20.99,
+   20.49
   ],
   [
    "Turbulent Wetlands",
    "FRC",
    "103",
    "",
-   6.74,
-   6.24
+   6.24,
+   6.74
   ],
   [
-   "Craterhoof Behemoth",
-   "INR",
-   "480",
+   "Ghost Town",
+   "TMP",
+   "318",
    "",
-   42.74,
-   43.24
+   10.24,
+   10.74
   ],
   [
-   "Tezzeret, Cruel Captain",
-   "EOE",
-   "2",
+   "Beatrix, Loyal General",
+   "FIN",
+   "426",
    "",
-   41.99,
-   42.49
+   7.24,
+   6.99
   ],
   [
-   "Conjurer's Closet",
-   "INR",
-   "321",
-   "",
-   12.24,
-   12.74
+   "Stock Up",
+   "SOA",
+   "154",
+   "foil",
+   49.49,
+   49.24
   ],
   [
-   "Ledger Shredder",
-   "SPG",
-   "55",
-   "",
-   31.49,
-   30.99
+   "Smaug the Magnificent",
+   "HOB",
+   "110",
+   "foil",
+   40.49,
+   40.24
   ],
   [
-   "Avacyn, Angel of Hope",
-   "INR",
-   "477",
+   "Helm of the Host",
+   "BLC",
+   "276",
    "",
-   75.74,
-   76.24
+   8.99,
+   8.74
+  ],
+  [
+   "Caretaker's Talent",
+   "BLB",
+   "6",
+   "",
+   19.74,
+   19.99
+  ],
+  [
+   "The Irencrag",
+   "WOE",
+   "368",
+   "",
+   2.24,
+   2.49
+  ],
+  [
+   "Vincent Valentine",
+   "FIN",
+   "528",
+   "foil",
+   68.99,
+   68.74
+  ],
+  [
+   "Kuja, Genome Sorcerer",
+   "FIN",
+   "544",
+   "foil",
+   80.24,
+   79.99
+  ],
+  [
+   "Oviya, Automech Artisan",
+   "DFT",
+   "359",
+   "",
+   2.74,
+   2.99
   ]
  ]
 }
