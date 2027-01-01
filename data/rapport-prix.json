@@ -1,342 +1,342 @@
 {
  "date": "2027-01-01",
- "duree_s": 2435,
+ "duree_s": 2490,
  "taux_usd_cad": 1.4434,
- "cartes": 4040,
- "prix_boutiques": 4022,
- "prix_tcgplayer": 18,
- "prix_changes": 346,
+ "cartes": 4130,
+ "prix_boutiques": 4111,
+ "prix_tcgplayer": 19,
+ "prix_changes": 227,
  "valeurs_reprises": 354,
  "sources": {
-  "Card Kingdom (≈ $ CA)": 4034,
-  "Face to Face": 359,
-  "Wizard's Tower": 349,
-  "Game Knight": 162,
-  "Hairy Tarantula": 111,
-  "401 Games": 280,
-  "Snapcaster": 3959
+  "Card Kingdom (≈ $ CA)": 4124,
+  "Face to Face": 373,
+  "Wizard's Tower": 360,
+  "Game Knight": 168,
+  "Hairy Tarantula": 116,
+  "401 Games": 293,
+  "Snapcaster": 4046
  },
  "a_confirmer_demain": [],
  "plus_gros_changements": [
-  [
-   "Tifa, Martial Artist",
-   "FIC",
-   "206",
-   "foil",
-   94.99,
-   79.99
-  ],
-  [
-   "The One Ring",
-   "LTR",
-   "246",
-   "",
-   193.49,
-   202.24
-  ],
-  [
-   "The Arkenstone",
-   "HOB",
-   "283",
-   "foil",
-   247.49,
-   238.99
-  ],
-  [
-   "Windswept Heath",
-   "MH3",
-   "440",
-   "foil",
-   176.74,
-   183.99
-  ],
-  [
-   "The Theorist, Jace Beleren",
-   "FRA",
-   "405",
-   "foil",
-   98.99,
-   92.99
-  ],
-  [
-   "Thassa's Oracle",
-   "MB2",
-   "175",
-   "",
-   32.49,
-   38.49
-  ],
   [
    "Sapphire Medallion",
    "MH3",
    "349",
    "foil",
-   54.24,
-   49.99
+   49.99,
+   54.24
   ],
   [
-   "Talon Gates of Madara",
-   "SDS",
-   "28",
-   "",
-   36.24,
-   40.49
-  ],
-  [
-   "Vivi Ornitier",
+   "Summon: Leviathan",
    "FIN",
-   "514",
-   "",
-   85.99,
-   89.49
-  ],
-  [
-   "Misty Rainforest",
-   "SPG",
-   "116",
+   "361",
    "foil",
-   898.74,
-   895.49
+   37.99,
+   41.99
   ],
   [
-   "Stridehangar Automaton",
-   "DRC",
-   "35",
+   "Mr. Spock, Science Officer",
+   "TRK",
+   "411",
    "",
-   15.99,
-   13.24
+   51.74,
+   54.99
   ],
   [
-   "Ashnod's Altar",
-   "BRR",
-   "4",
+   "Genji Glove",
+   "FIN",
+   "258",
    "",
-   27.24,
-   29.74
+   23.74,
+   20.99
   ],
   [
-   "Mana Crypt",
-   "SPG",
-   "17",
+   "Exalted Sunborn",
+   "EOE",
+   "358",
+   "foil",
+   169.99,
+   167.49
+  ],
+  [
+   "Tezzeret, Cruel Captain",
+   "EOE",
+   "2",
    "",
-   112.49,
-   114.99
+   42.49,
+   44.49
   ],
   [
-   "Edgar Markov",
+   "Susur Secundi, Void Altar",
+   "EOE",
+   "259",
+   "foil",
+   13.24,
+   14.99
+  ],
+  [
+   "Blood Crypt",
+   "ECL",
+   "262",
+   "",
+   12.24,
+   13.99
+  ],
+  [
+   "Snapcaster Mage",
    "INR",
-   "428",
+   "478",
    "",
-   50.74,
-   52.99
+   26.74,
+   25.49
+  ],
+  [
+   "Bruvac the Grandiloquent",
+   "RVR",
+   "418",
+   "",
+   65.49,
+   64.24
+  ],
+  [
+   "Mithril Coat",
+   "LTR",
+   "245",
+   "",
+   39.49,
+   40.74
+  ],
+  [
+   "Bristly Bill, Spine Sower",
+   "OTJ",
+   "157",
+   "",
+   47.49,
+   48.74
+  ],
+  [
+   "Aerith Gainsborough",
+   "FIN",
+   "4",
+   "foil",
+   10.99,
+   11.99
+  ],
+  [
+   "Yuna's Whistle",
+   "FIC",
+   "126",
+   "foil",
+   2.99,
+   3.99
   ],
   [
    "The Wind Crystal",
    "FIN",
    "330",
    "foil",
-   35.99,
-   37.99
+   37.99,
+   36.99
   ],
   [
-   "The Meathook Massacre",
-   "INR",
-   "486",
-   "foil",
-   70.74,
-   72.74
-  ],
-  [
-   "The Theorist, Jace Beleren",
-   "FRA",
-   "363",
+   "Y'shtola, Night's Blessed",
+   "FIC",
+   "207",
    "",
-   74.49,
-   76.49
+   300.74,
+   301.74
   ],
   [
-   "Three Tree City",
-   "BLB",
-   "260",
+   "Ashnod's Altar",
+   "BRR",
+   "4",
    "",
-   48.24,
-   49.99
-  ],
-  [
-   "Monument to Endurance",
-   "DFT",
-   "237",
-   "",
-   30.49,
+   29.74,
    28.74
   ],
   [
-   "Concordant Crossroads",
-   "2X2",
-   "367",
-   "foil",
-   100.24,
-   101.74
+   "The Water Crystal",
+   "FIN",
+   "85",
+   "",
+   8.99,
+   7.99
   ],
   [
-   "Avacyn, Angel of Hope",
+   "Craterhoof Behemoth",
    "INR",
-   "482",
+   "480",
    "",
-   108.99,
-   110.49
+   43.24,
+   42.24
   ],
   [
-   "Stoneforge Mystic",
-   "SPG",
-   "29",
+   "Consecrated Sphinx",
+   "2X2",
+   "43",
    "",
-   72.24,
-   70.74
+   58.99,
+   59.99
   ],
   [
-   "Arid Mesa",
-   "MH2",
-   "244",
+   "Griselbrand",
+   "INR",
+   "485",
    "",
-   53.49,
-   51.99
+   172.24,
+   173.24
   ],
   [
-   "Aurelia, the Warleader",
-   "FDN",
-   "651",
+   "Thousand-Year Elixir",
+   "LRW",
+   "263",
    "",
-   10.24,
-   8.99
+   34.99,
+   35.99
   ],
   [
-   "Lightning Greaves",
-   "M3C",
-   "298",
+   "Natural Order",
+   "MB2",
+   "210",
    "",
-   7.99,
-   6.74
+   21.99,
+   22.99
   ],
   [
-   "Lyra Dawnbringer",
-   "FDN",
-   "707",
-   "foil",
-   2.24,
-   1.24
-  ],
-  [
-   "Bloodstained Mire",
-   "MH3",
-   "463",
+   "Smothering Tithe",
+   "2X2",
+   "342",
    "",
-   38.99,
-   39.99
+   129.99,
+   130.99
   ],
   [
-   "Twinflame Tyrant",
-   "FDN",
-   "97",
-   "foil",
-   50.99,
-   51.99
-  ],
-  [
-   "Planet Killer",
-   "TRC",
-   "351",
+   "Ojer Taq, Deepest Foundation",
+   "LCI",
+   "26",
    "",
-   20.74,
-   19.74
+   67.74,
+   66.74
   ],
   [
-   "Barrowgoyf",
-   "M3C",
-   "50",
+   "The Masamune",
+   "FIN",
+   "353",
    "",
-   28.74,
-   29.74
+   7.74,
+   8.49
   ],
   [
-   "Deanna Troi, Psychic Counsel",
+   "Conclave Mentor",
+   "PLST",
+   "M21-216",
+   "",
+   1.49,
+   0.74
+  ],
+  [
+   "Jadzia Dax, Living Legacy",
    "TRK",
-   "11",
+   "204",
    "foil",
-   2.24,
-   3.24
+   34.99,
+   35.74
   ],
   [
-   "Quintorius Kand",
+   "Captain Sisay",
+   "TLE",
+   "47",
+   "",
+   10.49,
+   11.24
+  ],
+  [
+   "Bloodletter of Aclazotz",
    "LCI",
-   "352",
+   "92",
    "",
-   5.74,
-   4.74
+   58.49,
+   57.74
   ],
   [
-   "Ledger Shredder",
-   "SPG",
-   "55",
+   "Deserted Beach",
+   "FRA",
+   "397",
    "",
-   30.99,
-   31.99
+   5.24,
+   5.99
   ],
   [
-   "Rise of the Eldrazi",
-   "CMM",
-   "749",
+   "Delighted Halfling",
+   "LTR",
+   "158",
    "",
-   38.24,
-   39.24
+   41.24,
+   41.99
   ],
   [
-   "Amulet of Vigor",
-   "LCC",
-   "103",
+   "Terra, Magical Adept",
+   "FIN",
+   "323",
    "",
-   118.99,
-   119.99
+   61.74,
+   60.99
   ],
   [
-   "Breeding Pool",
-   "GTC",
-   "240",
+   "Spawning Kraken",
+   "C21",
+   "360",
+   "",
+   35.49,
+   36.24
+  ],
+  [
+   "Tannuk, Memorial Ensign",
+   "EOE",
+   "233",
+   "",
+   3.74,
+   2.99
+  ],
+  [
+   "Ohran Frostfang",
+   "OTC",
+   "199",
+   "",
+   13.74,
+   12.99
+  ],
+  [
+   "Summon: Knights of Round",
+   "FIN",
+   "36",
    "foil",
-   31.49,
-   32.24
+   26.49,
+   26.99
   ],
   [
-   "Herdchaser Dragon",
-   "DTK",
-   "190",
-   "foil",
-   2.24,
-   1.49
-  ],
-  [
-   "Sleight of Hand",
-   "SOA",
-   "87",
+   "Carpet of Flowers",
+   "FCA",
+   "44",
    "",
-   1.99,
-   2.74
-  ],
-  [
-   "Ghalta, Stampede Tyrant",
-   "LCI",
-   "185",
-   "",
-   55.49,
-   56.24
+   5.49,
+   5.99
   ],
   [
    "Stock Up",
    "SOA",
    "154",
    "foil",
-   49.24,
-   49.99
+   49.99,
+   50.49
+  ],
+  [
+   "Archon of Cruelty",
+   "MH2",
+   "75",
+   "",
+   7.24,
+   7.74
   ]
  ]
 }
