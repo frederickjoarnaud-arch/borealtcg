@@ -1,342 +1,342 @@
 {
- "date": "2027-01-01",
- "duree_s": 2490,
+ "date": "2027-01-02",
+ "duree_s": 2485,
  "taux_usd_cad": 1.4434,
  "cartes": 4130,
  "prix_boutiques": 4111,
  "prix_tcgplayer": 19,
- "prix_changes": 227,
- "valeurs_reprises": 354,
+ "prix_changes": 259,
+ "valeurs_reprises": 470,
  "sources": {
   "Card Kingdom (≈ $ CA)": 4124,
+  "Hairy Tarantula": "indisponible : HTTP 404",
   "Face to Face": 373,
   "Wizard's Tower": 360,
   "Game Knight": 168,
-  "Hairy Tarantula": 116,
-  "401 Games": 293,
+  "401 Games": 295,
   "Snapcaster": 4046
  },
  "a_confirmer_demain": [],
  "plus_gros_changements": [
   [
+   "The Arkenstone",
+   "HOB",
+   "283",
+   "foil",
+   238.99,
+   227.74
+  ],
+  [
    "Sapphire Medallion",
    "MH3",
    "349",
    "foil",
-   49.99,
-   54.24
-  ],
-  [
-   "Summon: Leviathan",
-   "FIN",
-   "361",
-   "foil",
-   37.99,
-   41.99
+   54.24,
+   49.99
   ],
   [
    "Mr. Spock, Science Officer",
    "TRK",
    "411",
    "",
-   51.74,
-   54.99
+   54.99,
+   51.99
   ],
   [
-   "Genji Glove",
-   "FIN",
-   "258",
-   "",
-   23.74,
-   20.99
-  ],
-  [
-   "Exalted Sunborn",
-   "EOE",
-   "358",
+   "Grab the Prize",
+   "DSK",
+   "138",
    "foil",
-   169.99,
-   167.49
+   9.99,
+   7.49
   ],
   [
-   "Tezzeret, Cruel Captain",
-   "EOE",
-   "2",
-   "",
-   42.49,
-   44.49
-  ],
-  [
-   "Susur Secundi, Void Altar",
-   "EOE",
-   "259",
+   "Ledger Shredder",
+   "SPG",
+   "55",
    "foil",
-   13.24,
-   14.99
-  ],
-  [
-   "Blood Crypt",
-   "ECL",
-   "262",
-   "",
-   12.24,
-   13.99
-  ],
-  [
-   "Snapcaster Mage",
-   "INR",
-   "478",
-   "",
-   26.74,
-   25.49
-  ],
-  [
-   "Bruvac the Grandiloquent",
-   "RVR",
-   "418",
-   "",
-   65.49,
-   64.24
-  ],
-  [
-   "Mithril Coat",
-   "LTR",
-   "245",
-   "",
-   39.49,
-   40.74
-  ],
-  [
-   "Bristly Bill, Spine Sower",
-   "OTJ",
-   "157",
-   "",
-   47.49,
-   48.74
-  ],
-  [
-   "Aerith Gainsborough",
-   "FIN",
-   "4",
-   "foil",
-   10.99,
-   11.99
-  ],
-  [
-   "Yuna's Whistle",
-   "FIC",
-   "126",
-   "foil",
-   2.99,
-   3.99
-  ],
-  [
-   "The Wind Crystal",
-   "FIN",
-   "330",
-   "foil",
-   37.99,
-   36.99
-  ],
-  [
-   "Y'shtola, Night's Blessed",
-   "FIC",
-   "207",
-   "",
-   300.74,
-   301.74
-  ],
-  [
-   "Ashnod's Altar",
-   "BRR",
-   "4",
-   "",
-   29.74,
-   28.74
-  ],
-  [
-   "The Water Crystal",
-   "FIN",
-   "85",
-   "",
-   8.99,
-   7.99
-  ],
-  [
-   "Craterhoof Behemoth",
-   "INR",
-   "480",
-   "",
-   43.24,
-   42.24
-  ],
-  [
-   "Consecrated Sphinx",
-   "2X2",
-   "43",
-   "",
-   58.99,
-   59.99
-  ],
-  [
-   "Griselbrand",
-   "INR",
-   "485",
-   "",
-   172.24,
-   173.24
+   92.74,
+   90.24
   ],
   [
    "Thousand-Year Elixir",
-   "LRW",
-   "263",
+   "SPG",
+   "148",
    "",
-   34.99,
-   35.99
+   47.74,
+   45.24
   ],
   [
-   "Natural Order",
-   "MB2",
-   "210",
-   "",
-   21.99,
-   22.99
-  ],
-  [
-   "Smothering Tithe",
-   "2X2",
-   "342",
-   "",
-   129.99,
-   130.99
-  ],
-  [
-   "Ojer Taq, Deepest Foundation",
-   "LCI",
-   "26",
-   "",
-   67.74,
-   66.74
-  ],
-  [
-   "The Masamune",
-   "FIN",
-   "353",
-   "",
-   7.74,
-   8.49
-  ],
-  [
-   "Conclave Mentor",
-   "PLST",
-   "M21-216",
-   "",
-   1.49,
-   0.74
-  ],
-  [
-   "Jadzia Dax, Living Legacy",
-   "TRK",
-   "204",
-   "foil",
-   34.99,
-   35.74
-  ],
-  [
-   "Captain Sisay",
-   "TLE",
-   "47",
-   "",
-   10.49,
-   11.24
-  ],
-  [
-   "Bloodletter of Aclazotz",
-   "LCI",
-   "92",
-   "",
-   58.49,
-   57.74
-  ],
-  [
-   "Deserted Beach",
-   "FRA",
-   "397",
-   "",
-   5.24,
-   5.99
-  ],
-  [
-   "Delighted Halfling",
-   "LTR",
-   "158",
-   "",
-   41.24,
-   41.99
-  ],
-  [
-   "Terra, Magical Adept",
-   "FIN",
-   "323",
-   "",
-   61.74,
-   60.99
-  ],
-  [
-   "Spawning Kraken",
-   "C21",
-   "360",
-   "",
-   35.49,
-   36.24
-  ],
-  [
-   "Tannuk, Memorial Ensign",
-   "EOE",
-   "233",
-   "",
-   3.74,
-   2.99
-  ],
-  [
-   "Ohran Frostfang",
-   "OTC",
-   "199",
+   "Exploration Broodship",
+   "EOC",
+   "34",
    "",
    13.74,
-   12.99
+   11.49
   ],
   [
-   "Summon: Knights of Round",
-   "FIN",
-   "36",
-   "foil",
-   26.49,
-   26.99
-  ],
-  [
-   "Carpet of Flowers",
-   "FCA",
-   "44",
+   "Amulet of Vigor",
+   "LCC",
+   "103",
    "",
-   5.49,
-   5.99
+   119.99,
+   121.99
+  ],
+  [
+   "Roaming Throne",
+   "LCI",
+   "258",
+   "",
+   93.49,
+   94.99
+  ],
+  [
+   "Aurelia, the Warleader",
+   "FDN",
+   "651",
+   "",
+   8.99,
+   10.49
+  ],
+  [
+   "Primary Unimatrix Adjunct",
+   "TRK",
+   "368",
+   "foil",
+   6.49,
+   7.99
+  ],
+  [
+   "Primary Unimatrix Adjunct",
+   "TRK",
+   "30",
+   "foil",
+   7.99,
+   9.24
+  ],
+  [
+   "Traveling Chocobo",
+   "FIN",
+   "210",
+   "",
+   31.24,
+   32.24
   ],
   [
    "Stock Up",
    "SOA",
    "154",
    "foil",
-   49.99,
-   50.49
+   50.49,
+   49.49
   ],
   [
-   "Archon of Cruelty",
-   "MH2",
-   "75",
+   "Quintorius Kand",
+   "LCI",
+   "352",
    "",
-   7.24,
-   7.74
+   4.74,
+   5.74
+  ],
+  [
+   "Ledger Shredder",
+   "SPG",
+   "55",
+   "",
+   31.99,
+   30.99
+  ],
+  [
+   "Smothering Tithe",
+   "2X2",
+   "342",
+   "",
+   130.99,
+   129.99
+  ],
+  [
+   "Rise of the Eldrazi",
+   "CMM",
+   "749",
+   "",
+   39.24,
+   38.24
+  ],
+  [
+   "Sleight of Hand",
+   "SOA",
+   "87",
+   "",
+   2.74,
+   1.99
+  ],
+  [
+   "Summon: Leviathan",
+   "FIN",
+   "361",
+   "",
+   22.49,
+   21.74
+  ],
+  [
+   "Spell Pierce",
+   "SOA",
+   "88",
+   "",
+   3.99,
+   3.24
+  ],
+  [
+   "Derevi, Empyrial Tactician",
+   "BLC",
+   "87",
+   "foil",
+   21.99,
+   21.24
+  ],
+  [
+   "Ugin, Eye of the Storms",
+   "TDM",
+   "1",
+   "",
+   69.74,
+   70.49
+  ],
+  [
+   "Deanna Troi, Psychic Counsel",
+   "TRK",
+   "11",
+   "foil",
+   2.74,
+   3.49
+  ],
+  [
+   "Dawn's Truce",
+   "BLB",
+   "9",
+   "",
+   13.74,
+   14.49
+  ],
+  [
+   "Hashaton, Scarab's Fist",
+   "DRC",
+   "1",
+   "",
+   4.24,
+   4.99
+  ],
+  [
+   "Swiftfoot Boots",
+   "FDN",
+   "355",
+   "",
+   5.24,
+   4.49
+  ],
+  [
+   "Arid Mesa",
+   "MH2",
+   "244",
+   "",
+   51.99,
+   52.74
+  ],
+  [
+   "Grand Abolisher",
+   "BIG",
+   "2",
+   "",
+   29.99,
+   30.74
+  ],
+  [
+   "Ghalta, Stampede Tyrant",
+   "LCI",
+   "185",
+   "",
+   56.24,
+   56.74
+  ],
+  [
+   "Esper Origins",
+   "FIN",
+   "370",
+   "foil",
+   8.74,
+   9.24
+  ],
+  [
+   "Supreme Verdict",
+   "TMC",
+   "134",
+   "foil",
+   3.74,
+   3.24
+  ],
+  [
+   "Three Tree City",
+   "BLB",
+   "260",
+   "",
+   49.99,
+   49.49
+  ],
+  [
+   "Bloodletter of Aclazotz",
+   "LCI",
+   "92",
+   "",
+   57.74,
+   57.24
+  ],
+  [
+   "Psychic Frog",
+   "MH3",
+   "433",
+   "foil",
+   30.99,
+   31.49
+  ],
+  [
+   "Sneak Attack",
+   "DMR",
+   "331",
+   "foil",
+   30.49,
+   29.99
+  ],
+  [
+   "Planet Killer",
+   "TRC",
+   "351",
+   "",
+   19.99,
+   20.49
+  ],
+  [
+   "Emrakul, the Promised End",
+   "INR",
+   "481",
+   "",
+   67.99,
+   67.49
+  ],
+  [
+   "Griselbrand",
+   "INR",
+   "485",
+   "",
+   173.24,
+   172.74
+  ],
+  [
+   "Thassa's Oracle",
+   "MB2",
+   "175",
+   "",
+   38.74,
+   39.24
   ]
  ]
 }
